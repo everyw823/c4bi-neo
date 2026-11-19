@@ -1,0 +1,9 @@
+{
+ "compilerOptions": {
+  "paths": {
+   "*": [
+    "../themes/c4bineo/assets/*"
+   ]
+  }
+ }
+}

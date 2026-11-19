@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+
+<head>
+  {{ partial "head.html" . }}
+</head>
+
+<body class="page">
+  
+  <header class="page__header">
+      {{ partial "header.html" . }}
+    </header>
+    <main class="page__main">
+      {{ block "main" . }}{{ end }}
+
+    </main>
+  <aside class="page__right__aside">
+
+    <footer class="page__footer">
+      {{ partial "footer.html" . }}
+    </footer>
+  </aside>
+
+</body>
+
+</html>

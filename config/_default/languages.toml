@@ -1,0 +1,53 @@
+[en]
+disabled = false
+  locale = 'en-US'
+  direction = 'ltr'
+  label = 'English'
+  weight = 1
+  title = 'C4binet'
+  hasCJKLanguage = false
+
+  [en.menus]
+  [[en.menus.main]]
+    name = 'Home'
+    pageRef = '/'
+    weight = 10
+
+  [[en.menus.main]]
+    name = 'Posts'
+    pageRef = '/posts'
+    weight = 20
+
+  [[en.menus.main]]
+    name = 'Tags'
+    pageRef = '/tags'
+    weight = 30
+
+[zh-cn]
+disabled = false
+  locale = 'zh-CN'
+  direction = 'ltr'
+  label = '中文'
+  weight = 2
+  title = '四只柜子'
+  hasCJKLanguage = true
+  [zh-cn.menus]
+  [[zh-cn.menus.main]]
+    name = '主页'
+    pageRef = '/'
+    weight = 10
+
+  [[zh-cn.menus.main]]
+    name = '角色'
+    pageRef = '/posts'
+    weight = 20
+
+  [[zh-cn.menus.main]]
+    name = '标签'
+    pageRef = '/tags'
+    weight = 30
+
+  [[zh-cn.menus.main]]
+    name = '标签2'
+    pageRef = '/tags'
+    weight = 40

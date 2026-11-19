@@ -1,0 +1,8 @@
+<figure class="page__header__logo__container--desktop">
+<img class="injectable page__header__logo" src="/logo.svg" id="site_logo"></img>
+</figure>
+<figure class="page__header__logo__container--mobile">
+<img class="injectable page__header__logo" src="/logo_sm.svg" id="site_logo"></img>
+</figure>
+<h1 class="page__header__caption">{{ site.Title }}</h1>
+{{ partial "menu.html" (dict "menuID" "main" "page" .) }}

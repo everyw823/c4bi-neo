@@ -35,13 +35,13 @@ Renders a menu for the given menu ID.
       {{- end }}
     {{- end }}
     <li class="nav__inner__item ">
-      <a class="nav__inner__item__link --link-decorated-{{ mod $index 3 }}"
+      <a class="nav__inner__item__link --link-decorated-{{ mod $index 4 }}"
       {{- range $k, $v := $attrs }}
           {{- with $v }}
             {{- printf " %s=%q" $k $v | safeHTMLAttr }}
           {{- end }}
         {{- end -}}
-      ><div class="nav__inner__item__button  --border-decorated-{{ mod $index 3 }}">{{ $name }}</div></a>
+      ><div class="nav__inner__item__button  --border-decorated-{{ mod $index 4 }}">{{ $name }}</div></a>
       {{- $index = add $index 1 }}
       {{- with .Children }}
         <ul>

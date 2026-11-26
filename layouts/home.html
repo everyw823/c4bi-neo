@@ -1,0 +1,29 @@
+{{ define "main" }}
+
+<div class="homepage">
+
+  <div class="card welcome">
+    {{ with resources.Get "images/opinion_shuffler.png" }}
+    <img class="welcome__banner" src="{{ .RelPermalink }}" alt="">
+    {{ end }}
+    <div id="escapeScrollListener">
+      {{ .Content }}
+    </div>
+  </div>
+  <div class="postlist__wrapper">
+    <h1 class="postlist__banner">最近的帖子列表</h1>
+    <div class="postlist">
+      {{ range site.RegularPages }}
+
+      <section class="postlist__entry">
+        <h2 class="postlist__entry__header"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+        <blockquote class="postlist__entry__summary">
+          {{ .Summary | truncate 200}}
+        </blockquote>
+      </section>
+
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

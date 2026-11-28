@@ -1,0 +1,30 @@
+{{- $page := .page }}
+{{- $filepath := print "/content" $page.RelPermalink }}
+{{- $style := .style | default "default"}}
+{{- $css := .css}}
+
+{{- with $page }}
+
+
+      <section class="postlist__entry" {{- with $css }} style="{{.}}" {{- end}}>
+        {{ $content := .Summary | plainify | truncate 150 }}
+        <div class="postlist__entry__header">
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+        </div>
+        {{- if eq $style "default"}}
+        
+        <blockquote class="postlist__entry__summary">
+          {{- range readDir $filepath }}
+  {{- if ( findRE "(?i)\\.(gif|jpg|jpeg|tiff|png|bmp|webp|avif|jxl)$" .Name )}}
+  
+    <div class="postlist__entry__img glossy" style="background-image: url({{ print $page.RelPermalink .Name }});"></div>
+    {{- break }}
+  {{- end }}
+
+{{- end }}
+    
+{{ $content}}
+        </blockquote> 
+        {{- end }}
+      </section>
+{{- end }}

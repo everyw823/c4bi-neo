@@ -1,4 +1,5 @@
 import { generateUID } from "./modules/utils";
+import { tintSVG } from "./modules/svg";
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -19,8 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.innerHTML = el.innerHTML.replaceAll(cls, () => `${uuid}-${cls}`);
             });
         })
+        tintSVG(svgs, "#fff", "transparent");
     });
-
 
 
 });

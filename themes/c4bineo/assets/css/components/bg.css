@@ -1,0 +1,16 @@
+  /* body {
+
+  height:100vh;
+  margin: 0;
+  --x: calc(var(--posX, 0) * 1px);
+  --y: calc(var(--posY, 0) * 1px);
+  background-image: 
+     radial-gradient(200% 200% at calc(50% - var(--x)) calc(100% - var(--y)),rgb(255, 181, 255) 0% ,rgb(255, 255, 195) 30%, transparent),
+    radial-gradient(200% 200% at calc(50% + var(--x)) var(--y),rgb(255, 193, 255) 0% ,rgb(188, 188, 255) 30%, transparent),
+    linear-gradient(var(--bg-color),white);
+background-blend-mode: hard-light,darken,normal;
+
+    /* 
+    background: url(../images/bg.png) 100% 100%; *
+
+  }*/

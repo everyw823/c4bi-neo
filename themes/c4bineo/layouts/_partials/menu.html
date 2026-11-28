@@ -41,7 +41,7 @@ Renders a menu for the given menu ID.
             {{- printf " %s=%q" $k $v | safeHTMLAttr }}
           {{- end }}
         {{- end -}}
-      ><div class="nav__inner__item__button  --border-decorated-{{ mod $index 4 }}">{{ $name }}</div></a>
+      ><div class="nav__inner__item__button --border-decorated-{{ mod $index 4 }}">{{ $name }}</div></a>
       {{- $index = add $index 1 }}
       {{- with .Children }}
         <ul>

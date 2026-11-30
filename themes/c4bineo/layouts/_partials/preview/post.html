@@ -8,7 +8,7 @@
 
       <section class="postlist__entry" {{- with $css }} style="{{.}}" {{- end}}>
         {{ $content := .Summary | plainify | truncate 150 }}
-        <div class="postlist__entry__header">
+        <div class="postlist__entry__header scatter">
           <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
         </div>
         {{- if eq $style "default"}}

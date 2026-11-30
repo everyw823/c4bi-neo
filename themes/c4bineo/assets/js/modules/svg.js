@@ -1,7 +1,7 @@
 import { generateUID } from "./utils";
 
 export function tintSVG(svgElement, strokeColor, fillColor) {
-    const uuid = "c" + generateUID(6, 'a');
+
 
     svgElement.querySelectorAll('[stroke]').forEach(el => {
         if (el.getAttribute('stroke') !== 'none') {
@@ -20,15 +20,5 @@ export function tintSVG(svgElement, strokeColor, fillColor) {
         svgStyle.textContent = svgStyle.textContent
             .replace(/stroke:\s*#[0-9a-fA-F]{3,6}/g, `stroke: ${strokeColor}`)
             .replace(/fill:\s*#[0-9a-fA-F]{3,6}/g, `fill: ${fillColor}`);
-
-        const c = [];
-        svgStyle.textContent.matchAll(/\.([^0-9]\S*)\s*[\,,{]/g).forEach(e => {
-            c.push(e[1]);
-        });
-        const classes = c.filter((item, index) => c.indexOf(item) === index);
-
-        classes.forEach(e => {
-            svgElement.innerHTML = svgElement.innerHTML.replaceAll(e, () => `${uuid}-${e}`);
-        });
     }
 }

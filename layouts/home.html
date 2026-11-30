@@ -5,8 +5,8 @@
   <div class="welcome">
       <div class="welcome__inner" >
     {{ with resources.Get "images/opinion_shuffler.png" }}
-    <div class="welcome__banner__wrapper">
-    <img class="welcome__banner" src="{{ .RelPermalink }}" alt="">
+    <div class="welcome__banner__wrapper" style="transform-origin:center 100%;  animation: bounce 1s cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;">
+    <img class="welcome__banner" src="{{ .RelPermalink }}" alt="" style="animation: turn 1s ease-in-out alternate infinite;">
     </div>
     {{ end }}
     <div id="escapeScrollListener">
@@ -14,9 +14,12 @@
   </div>
   </div>
 </div>
+<div>
+
+</div>
 <div class="postlist__wrapper">
   <div class="postlist__banner__wrapper">
-  <h1 class="postlist__banner ">最近动态</h1></div>
+  <h1 class="postlist__banner " id="test">全部文章</h1></div>
   <div class="postlist--home">
   <div class="posthero">
     {{- with index $posts.ByDate.Reverse 1 }}
@@ -24,7 +27,7 @@
     {{- end }}
   </div>
     
-      {{- range seq 2 7}}
+      {{- range seq 2 9}}
     {{- with index $posts.ByDate.Reverse . }}
     {{ partial "preview/post.html" (dict "page" . "style" "mini") }}
     {{- end }}

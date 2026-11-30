@@ -2,7 +2,7 @@
  "compilerOptions": {
   "paths": {
    "*": [
-    "../themes/c4bineo/assets/*"
+    "..\\themes\\c4bineo\\assets\\*"
    ]
   }
  }

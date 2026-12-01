@@ -1,10 +1,10 @@
 {{ define "main" }}
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-  {{ range .Pages }}
-    <section>
-      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-      {{ .Summary }}
-    </section>
+  <div class="postlist--section">
+  {{ range .Paginator.Pages }}
+    {{ partial "preview/post.html" (dict "page" . ) }}
   {{ end }}
+  
+  </div>{{ partial "pagination.html" . }}
 {{ end }}

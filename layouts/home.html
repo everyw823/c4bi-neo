@@ -13,13 +13,29 @@
       {{ .Content }}
   </div>
   </div>
-</div>
-<div>
+
+
 
 </div>
+
+<div class="homepage__artlist__wrapper">
+<div class="artlist">
+  {{$arts := where .Site.RegularPages "Type" "arts"}}
+  {{- range seq 0 10}}
+    {{- with index $arts . }}
+    {{ partial "preview/post.html" (dict "page" . "style" "art") }}
+    {{- end }}
+    {{- end }}
+</div></div>
+
+<div class="homepage__flow">
+
+</div>
+<div class="homepage__flow">
 <div class="postlist__wrapper">
   <div class="postlist__banner__wrapper">
-  <h1 class="postlist__banner " id="test">全部文章</h1></div>
+    </div>
+  <h1 class="postlist__banner">全部文章</h1></div>
   <div class="postlist--home">
   <div class="posthero">
     {{- with index $posts.ByDate.Reverse 1 }}
@@ -35,4 +51,5 @@
   </div>
 </div>
 
+</div>
 {{- end }}

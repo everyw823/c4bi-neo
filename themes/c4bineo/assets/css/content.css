@@ -1,0 +1,54 @@
+
+.content{
+width: fit-content;
+margin: auto;
+}
+
+.content__title{
+    width: fit-content;
+    margin-bottom: 0.25em;
+}
+
+.content__img__wrapper{
+    padding: 0;
+    text-align: center;
+    position: relative;
+    margin: 0;
+    
+}
+
+.content__img{
+    border-radius: 1em;
+    @media (width <= 64rem) {
+        width: 100%;
+        
+    }
+
+    
+    
+}
+
+.terms{
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.terms__entry{
+    font-family: monospace;
+    font-size: small;
+    margin: 0.25em;
+    padding: 0.25em;
+    border-radius: 0.25em 0.5em 0.5em 0.25em;
+    border: 1px solid var(--card-bg);
+    background: linear-gradient(90deg,color-mix(var(--primary) 30%, transparent 70%),color-mix(var(--primary) 10%, transparent 90%));
+
+   &:hover{
+      background:linear-gradient(90deg,color-mix(var(--primary) 40%, transparent 60%) 50%,color-mix(var(--primary) 20%, transparent 80%));
+    }
+}
+
+.terms__link{
+    color:var(--bg-color);
+
+}

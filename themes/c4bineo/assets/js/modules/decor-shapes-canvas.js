@@ -1,55 +1,111 @@
 import { mulberry32, fnv1a32, generateUID } from "./utils";
-const SVG_NS = "http://www.w3.org/2000/svg"
-const containerwh = 20;
-const w = 5;
-const h = 5;
+var ctx; //canvas context
+var containerwh;
 
-function svgEl(name, attrs) {
-    const node = document.createElementNS(SVG_NS, name);
-    for (const key in attrs) { node.setAttribute(key, attrs[key]); }
-    return node;
+const shapes = {
+    dot: (r) => {
+        ctx.arc(0, 0, r, 0, 2 * Math.PI, false);
+    },
+
+    square: (w) => {
+        ctx.rect(-w / 2, -w / 2, w, w);
+    },
+
+    star: (points, r1, r2) => {
+        var p = points;
+        var angle = 360 / p;
+
+        var R = r1;
+        var r = r2;
+
+        for (var i = 0; i < p; i++) {
+
+            ctx.lineTo(Math.cos((18 + i * angle) / 180 * Math.PI) * R, -Math.sin((18 + i * angle) / 180 * Math.PI) * R);
+            ctx.lineTo(Math.cos((54 + i * angle) / 180 * Math.PI) * r, -Math.sin((54 + i * angle) / 180 * Math.PI) * r);
+        }
+        ctx.closePath();
+
+
+    }
+
 }
 
 
-const SHAPE_BUILDERS = {
-    dot: () => [svgEl('circle', { cx: 12, cy: 12, r: 9.5, fill: 'currentColor' })],
-    ring: () => [svgEl('circle', {
-        cx: 12, cy: 12, r: 8.5, fill: 'none',
-        stroke: 'currentColor', 'stroke-width': 3.4,
-    })],
-    square: () => [svgEl('rect', { x: 4, y: 4, width: 16, height: 16, fill: 'currentColor' })],
-    diamond: () => [svgEl('polygon', { points: '12,1 23,12 12,23 1,12', fill: 'currentColor' })],
-    triangle: () => [svgEl('polygon', {
-        points: '12,2.5 22,21.5 2,21.5', fill: 'currentColor',
-        'stroke-linejoin': 'round',
-    })],
-    cross: () => [svgEl('path', {
-        d: 'M12 3v18M3 12h18', fill: 'none', stroke: 'currentColor',
-        'stroke-width': 3.2, 'stroke-linecap': 'round',
-    })],
-    x: () => [svgEl('path', {
-        d: 'M5 5l14 14M19 5L5 19', fill: 'none', stroke: 'currentColor',
-        'stroke-width': 3.2, 'stroke-linecap': 'round',
-    })],
-};
+function getPoints(w, h, rand) {
 
-export function createBitmap() {
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    const svginner = SHAPE_BUILDERS['x']();
-    svg.setAttribute('viewBox', `0 0 16 16`);
-    svg.setAttribute('width', `${w}`);
-    svg.setAttribute('height', `${h}`);
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    svg.style.cssText = [
-        `position:absolute;`,
-        `transform: translate(-50%,-50%)`,
-        `pointer-events: none`,
-        'overflow: visible',
-        `z-index:-1`
-    ].join(";");
-
-    svg.appendChild(svginner[0]);
-    console.log(typeof svg)
-    console.log(createImageBitmap(svg));
+    const width = w;
+    const height = h;
+    let wblocks = Math.round(width / containerwh);
+    let hblocks = Math.max(Math.floor(height / containerwh), 1);
+    let points = [];
+    for (i = 0; i < wblocks; i++) {
+        for (j = 0; j < hblocks; j++) {
+            const pt = {
+                x: i * containerwh + rand() * containerwh - containerwh / 2,
+                y: j * containerwh + ((height / containerwh) % 1 + rand()) * containerwh - containerwh / 2
+            }
+            points.push(pt);
+        }
+    }
+    return (points);
 }
+
+export function initScatter(context, width, height, span, shape) {
+
+    ctx = context;
+    containerwh = span;
+
+    getPoints(width, height, Math.random).forEach(el => draw(el, shape));
+}
+
+
+function draw(el, shape) {
+    const opacity = Math.floor(Math.random() * 128).toString(16).padStart(2, '0');
+
+
+    ctx.translate(el.x, el.y);
+    ctx.rotate((Math.random() - 0.5) * Math.PI / 6);
+
+    ctx.beginPath();
+
+    const fos = Math.floor(Math.random() * 2);
+    const size = Math.floor(Math.random() * 8 + 2);
+
+    const s = Math.floor(Math.random() * 3);
+    ctx.fillStyle = `#ffffff${opacity}`;
+    ctx.strokeStyle = `#ffffff${opacity}`;
+    if (shape) {
+        shape(ctx);
+    } else {
+        switch (s) {
+            case (0):
+                shapes['dot'](size);
+                break;
+            case (1):
+                shapes['square'](size);
+                break;
+            case (2):
+                shapes['star'](Math.floor(Math.random() * 12 + 3), size / 2, size);
+                break;
+            default:
+                console.log("-3-");
+
+        }
+    }
+    if (fos) {
+
+        ctx.fill();
+    }
+    else {
+
+        ctx.stroke()
+    }
+
+
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+
+
+// ctx.setTransform(1, 0, 0, 1, 0, 0);

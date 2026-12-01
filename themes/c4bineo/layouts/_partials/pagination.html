@@ -1,0 +1,89 @@
+{{- /*
+Renders pagination controls for paginated content.
+
+@context {page} . The current page with pagination data.
+
+@example: {{ partial "pagination.html" . }}
+*/}}
+<div class="pagination__wrapper">
+
+  {{ if .Paginator.HasPrev }}
+  <a href="{{ .Paginator.Prev.URL }}" class="pagination__prev">← 上一页</a>
+{{ end }}
+{{ $p := .Paginator }}
+{{- with index $p.Pagers (math.Sub $p.TotalPages 1)}}
+<ul class="pagination" data-pages="{{ .PageNumber }}">
+  {{- end }}
+
+{{- if le .Paginator.TotalPages 6 }}
+
+
+{{- range .Paginator.Pagers | first 3 }}
+<li class="pagination__item ">
+  
+  {{- if eq $p.PageNumber .PageNumber }}
+  <a class="--disabled" aria-disabled="true" class="">{{ .PageNumber }}</a>
+  {{- else }}
+  <a href="{{ .URL }}" class="">{{ .PageNumber }}</a>
+  {{- end }}
+</li>
+
+
+{{- end }}
+
+{{- else }}
+
+
+
+{{- if .Paginator.PageNumber }}
+
+{{- if ge $p.PageNumber 4}}
+ {{- with index $p.Pagers 0}}
+ <li class="pagination__item ">
+  <a href="{{ .URL }}">{{ .PageNumber }}</a>
+  </li>
+  <li class="pagination__item ">
+    ...
+  </li>
+  {{- end }}
+  {{- end }}
+
+{{- range seq (math.Sub $p.PageNumber 3) (math.Add $p.PageNumber 1) }}
+
+{{- with index $p.Pagers . }}
+ 
+<li class="pagination__item">
+ 
+  
+  {{- if eq $p.PageNumber .PageNumber }}
+  <a class="--disabled" aria-disabled="true" >{{ .PageNumber }}</a>
+  {{- else }}
+  <a href="{{ .URL }}">{{ .PageNumber }}</a>
+  {{- end }}
+</li>
+{{- end }}
+
+{{- end }}
+
+{{- if le $p.PageNumber (math.Sub $p.TotalPages 3)}}
+
+ {{- with index $p.Pagers (math.Sub $p.TotalPages 1)}}
+  <li class="pagination__item ">
+    ...
+  </li>
+  <li class="pagination__item ">
+  <a href="{{ .URL }}" class="">{{ .PageNumber }}</a>
+  </li>
+  {{- end }}
+  {{- end }}
+
+
+{{- end }}
+
+
+{{- end }}</ul>
+{{ if .Paginator.HasNext }}
+
+  <a href="{{ .Paginator.Next.URL }}" class="pagination__next">下一页 →</a>
+{{ end }}
+</div>

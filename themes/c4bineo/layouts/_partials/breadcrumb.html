@@ -1,0 +1,16 @@
+{{- $page := .page}}
+
+<nav aria-label="breadcrumb" class="breadcrumb__wrapper" >
+  <ol class="breadcrumb">
+    {{ range $page.Ancestors.Reverse }}
+
+    <li class="breadcrumb__item">
+      <a href="{{ .Permalink }}">{{ .Title }}</a>
+    </li> <div class="breadcrumb__barrier">⇀</div>
+    {{ end }}
+    <li class="breadcrumb__item__location" aria-current="page">
+      <strong>
+        {{- if (T $page.Title)}}{{ T $page.Title }}{{- else }}{{ $page.Title }}{{- end }}</strong>
+    </li>
+  </ol>
+</nav>

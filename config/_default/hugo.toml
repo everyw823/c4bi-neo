@@ -3,6 +3,15 @@ theme = 'c4bineo'
 defaultContentLanguage = 'zh-cn'
 titleCaseStyle = "none"
 
+[pagination]
+  disableAliases = false
+  pagerSize = 12
+  path = 'page'
+
+[taxonomies]
+  tag = "tags"
+  type = "types"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.parser]
@@ -18,12 +27,28 @@ titleCaseStyle = "none"
       unsafe = true
       xhtml = false
 
+
 [security]
   allowContent = ['! ^text/org$']
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
 
 
 [module]
   [module.hugoVersion]
     extended = false
     min = '0.146.0'
+
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+  [[build.cachebusters]]
+    source = '(postcss|tailwind)\.config\.js'
+    target = 'css'
+
+[outputs]
+  section = ['html', 'rss', 'json']
 

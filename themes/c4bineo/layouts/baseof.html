@@ -6,23 +6,32 @@
 </head>
 
 <body>
+  
+  {{ partial "svg.html" . }}
   <div class="page__container">
     <div class="page">
   <header class="page__header">
       {{ partial "header.html" . }}
     </header>
-    <div class="page__folder">
+    <div class="page__aside__breaker">
+    <div class="page__center">
+      {{- if not (eq .RelPermalink "/") }}
+        {{ partial "breadcrumb.html" (dict "page" .)}}
+      {{- end }}
     <main class="page__main">
+  
       {{ block "main" . }}{{ end }}
 
     </main>
+  </div>
   <aside class="page__right__aside">
 
     <footer class="page__footer">
       {{ partial "footer.html" . }}
     </footer>
+
   </aside>
-  </div>
+</div>
   </div>
 </div>
 </body>

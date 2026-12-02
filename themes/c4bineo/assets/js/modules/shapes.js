@@ -1,4 +1,29 @@
 export const S = {
+    dot: (ctx,r) => {
+        ctx.arc(0, 0, r, 0, 2 * Math.PI, false);
+    },
+
+    square: (ctx,w) => {
+        ctx.rect(-w / 2, -w / 2, w, w);
+    },
+
+    star: (ctx,points, r1, r2) => {
+        var p = points;
+        var angle = 360 / p;
+
+        var R = r1;
+        var r = r2;
+
+        for (var i = 0; i < p; i++) {
+
+            ctx.lineTo(Math.cos((18 + i * angle) / 180 * Math.PI) * R, -Math.sin((18 + i * angle) / 180 * Math.PI) * R);
+            ctx.lineTo(Math.cos((54 + i * angle) / 180 * Math.PI) * r, -Math.sin((54 + i * angle) / 180 * Math.PI) * r);
+        }
+        ctx.closePath();
+
+
+    },
+    
     vrm: (ctx) => {
         ctx.beginPath();
         ctx.lineWidth = 0.000000;

@@ -1,5 +1,5 @@
 export function generateUID(length, fill) {
-    return (fill.repeat(length) + (Math.random() * Math.pow(36, length) << 0).toString(36)).slice(length * -1);
+    return (fill.repeat(length) + (Math.floor(Math.random() * Math.pow(36, length))).toString(36)).slice(length * -1);
 }
 
 export function mulberry32(a) { // used to generate random value
@@ -29,3 +29,13 @@ export function fnv1a32(input) { // used to seedify string
 // for (const s of ["", "a", "foobar", "Hello, World!"]) {
 //   console.log(JSON.stringify(s).padEnd(16), toHex32(fnv1a32(s)));
 // }
+
+export function getCSSVars(){
+  css = getComputedStyle(document.documentElement);
+  return {
+    0 : css.getPropertyValue("--decoration-0"),
+    1 : css.getPropertyValue("--decoration-1"),
+    2 : css.getPropertyValue("--decoration-2"),
+    3 : css.getPropertyValue("--decoration-3")
+  }
+}

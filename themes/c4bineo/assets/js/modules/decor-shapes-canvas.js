@@ -1,34 +1,8 @@
 import { mulberry32, fnv1a32, generateUID } from "./utils";
+import { S } from "./shapes";
 var ctx; //canvas context
 var containerwh;
 
-const shapes = {
-    dot: (r) => {
-        ctx.arc(0, 0, r, 0, 2 * Math.PI, false);
-    },
-
-    square: (w) => {
-        ctx.rect(-w / 2, -w / 2, w, w);
-    },
-
-    star: (points, r1, r2) => {
-        var p = points;
-        var angle = 360 / p;
-
-        var R = r1;
-        var r = r2;
-
-        for (var i = 0; i < p; i++) {
-
-            ctx.lineTo(Math.cos((18 + i * angle) / 180 * Math.PI) * R, -Math.sin((18 + i * angle) / 180 * Math.PI) * R);
-            ctx.lineTo(Math.cos((54 + i * angle) / 180 * Math.PI) * r, -Math.sin((54 + i * angle) / 180 * Math.PI) * r);
-        }
-        ctx.closePath();
-
-
-    }
-
-}
 
 
 function getPoints(w, h, rand) {
@@ -50,12 +24,14 @@ function getPoints(w, h, rand) {
     return (points);
 }
 
-export function initScatter(context, width, height, span, shape) {
-
-    ctx = context;
+export function initScatter(canvas, span, shape) {
+    
+    ctx = canvas.getContext("2d");
+    
+    
     containerwh = span;
 
-    getPoints(width, height, Math.random).forEach(el => draw(el, shape));
+    getPoints(canvas.width, canvas.height, Math.random).forEach(el => draw(el, shape));
 }
 
 
@@ -79,13 +55,13 @@ function draw(el, shape) {
     } else {
         switch (s) {
             case (0):
-                shapes['dot'](size);
+                S.dot(ctx,size/2);
                 break;
             case (1):
-                shapes['square'](size);
+                S.square(ctx,size);
                 break;
             case (2):
-                shapes['star'](Math.floor(Math.random() * 12 + 3), size / 2, size);
+                S.star(ctx,Math.floor(Math.random() * 12 + 3), size / 2, size);
                 break;
             default:
                 console.log("-3-");

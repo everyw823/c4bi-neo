@@ -1,11 +1,12 @@
 import { generateUID } from "./modules/utils";
 import { tintSVG } from "./modules/svg";
 import { initScatter } from "./modules/decor-shapes-canvas";
-import { fnv1a32 as seedify , mulberry32 } from "./modules/utils";
+import { fnv1a32 as seedify, mulberry32, getCSSVars } from "./modules/utils";
+import { animationInit, clearBg } from "./modules/bg";
 import { handleTimeSpan } from "./modules/timespanner";
 import { S } from "./modules/shapes";
 
-function rand(seed) {return mulberry32(seed)()};
+function rand(seed) { return mulberry32(seed)() };
 
 document.addEventListener('DOMContentLoaded', () => {
     init();
@@ -44,49 +45,74 @@ async function handleSVG() {
         tintSVG(el, "var(--bg-color)", "var(--bg-color)");
     })
 
-    
+
 }
 
 function handleStickers() {
-    
+
     const imgs = document.querySelectorAll(".content__img__wrapper");
-    
+
     imgs.forEach(el => {
-        
+
         const stickers = el.querySelectorAll(".sticker");
         stickers.forEach(elem => {
             seed = seedify(elem.dataset.seed);
-            const stickto = Math.floor(Math.random()*4);
-            elem.style.transform = `translate(-50%,-50%) rotate(${90*(Math.random() - .5)}deg)`
-            elem.style.top = `${(stickto % 2 ? rand(seed) : stickto / 2 ) * 100}%`;
-            elem.style.left = `${(stickto % 2 ? (stickto - 1)  / 2 : rand(seed)) * 100}% `;
+            const stickto = Math.floor(Math.random() * 4);
+            elem.style.transform = `translate(-50%,-50%) rotate(${90 * (Math.random() - .5)}deg)`
+            elem.style.top = `${(stickto % 2 ? rand(seed) : stickto / 2) * 100}%`;
+            elem.style.left = `${(stickto % 2 ? (stickto - 1) / 2 : rand(seed)) * 100}% `;
         })
     })
 }
 
-function handleScatters(selector,span,shape){
-  document.querySelectorAll(selector).forEach((el)=>{
-        const e = document.createElement("div");
-        e.style.cssText = [
-            "position:absolute",
-            "width:100%",
-            "height:100%",
-            "top:0",
-            "left:0",
-            "pointer-events:none"
-        ].join(";");
-        const c = document.createElement("canvas");
-        c.width = el.clientWidth;
-        c.height = el.clientHeight;
-        const ctx = c.getContext("2d");
-        console.log(c);
-        initScatter(ctx,c.width,c.height,span,shape);
-        const dataurl = c.toDataURL("image/svg+xml");
-        e.style.backgroundImage = ` url(${dataurl})`
-        el.prepend(e);
+
+function prepareCanvas(el, callback) {
+    const e = document.createElement("div");
+    e.style.cssText = [
+        "position:absolute",
+        "width:100%",
+        "height:100%",
+        "top:0",
+        "left:0",
+        "pointer-events:none"
+    ].join(";");
+    const c = document.createElement("canvas");
+    c.width = el.clientWidth;
+    c.height = el.clientHeight;
+    callback(c, e);
+    return {
+        c: c,
+        e: e
+    }
+}
+function handleScatters(selector, span, shape) {
+    document.querySelectorAll(selector).forEach((el) => {
+        prepareCanvas(el, (c, e) => {
+            initScatter(c, el.dataset.span ?? span, shape);
+            const dataurl = c.toDataURL("image/svg+xml");
+            e.style.backgroundImage = ` url(${dataurl})`
+            el.prepend(e);
+        })
+
     }
     );
 }
+
+function handleBg() {
+    const body = document.body;
+    prepareCanvas(body, (c, e) => {
+        animationInit(c);
+        c.style.cssText = [
+            "position:absolute",
+            "top:0",
+            "left:0",
+            "pointer-events:none",
+            "z-index:-10"
+        ].join(";");
+        body.prepend(c);
+    })
+}
+
 async function init() {
 
     watchBodySize();
@@ -105,11 +131,14 @@ async function init() {
         window.requestAnimationFrame((timestamp) => watchLightPosition(e, glossyWrappers, timestamp))
     });
 
-    
-  handleScatters(".scatter",20);
-
+    css = getCSSVars();
+    handleScatters(".scatter", 20);
+    if (!localStorage.getItem("uuid")) { localStorage.setItem("uuid", generateUID(12, "a")) };
     handleStickers();
+    handleBg();
     handleTimeSpan();
+
+
 }
 
 window.addEventListener("load", function () {
@@ -141,3 +170,15 @@ window.addEventListener("load", function () {
     })
 });
 
+let debounced = false;
+window.addEventListener("resize", function () {
+    if (!debounced) {
+        clearBg();
+        handleBg();
+        debounced = true;
+
+        setTimeout(() => {
+            debounced = false
+        }, 200)
+    }
+})

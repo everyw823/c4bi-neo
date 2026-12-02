@@ -7,7 +7,6 @@
       "blockquote",
       "body",
       "br",
-      "canvas",
       "defs",
       "del",
       "details",
@@ -157,7 +156,6 @@
       "text-secondary-400",
       "text-secondary-500",
       "time-interval",
-      "vrmscatter",
       "w-[566px]",
       "welcome",
       "welcome__banner",
@@ -174,8 +172,7 @@
       "stm",
       "stm-mobile",
       "stmdecay",
-      "stmshadow",
-      "test"
+      "stmshadow"
     ]
   }
 }

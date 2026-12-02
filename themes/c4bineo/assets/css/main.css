@@ -247,7 +247,7 @@
     padding: 1.5em;
     border-radius: 2em;
     flex:1;
-    backdrop-filter: saturate(125%);
+    backdrop-filter: saturate(125%) blur(0.5em);
     
   }
 
@@ -435,7 +435,7 @@ width: fit-content;
   .homepage {
 
     display: grid;
-    gap:1em;
+    gap:0.5em;
     grid-template-columns: 1fr;
     @media (width >=64rem) {
       grid-template-columns: 1fr 1fr;

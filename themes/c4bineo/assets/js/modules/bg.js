@@ -7,8 +7,8 @@ var w;
 var h;
 var wTexture;
 var hTexture;
-var vx = 1;
-var vy = -1;
+var vx = 0.1;
+var vy = 0.1;
 var xp;
 var yp;
 
@@ -27,7 +27,6 @@ export async function animationInit(canvas) {
     h = canvas.height;
     initDraw();
     raf = requestAnimationFrame(draw);
-
     xp = vx>=0?0:1;
     yp = vy>=0?0:1;
 
@@ -81,14 +80,7 @@ function draw(f) { // framecount
 
     anowx = wTexture*xp + nowx;
     anowy = hTexture*yp + nowy;
-
     ctx.clearRect(0, 0, w, h);
-
-    // ctx.drawImage(bgImg, wTexture - nowx, hTexture - nowy, nowx, nowy, 0, 0, nowx, nowy);
-    // ctx.drawImage(bgImg, 0, hTexture - nowy, w - nowx, nowy, nowx, 0, w - nowx, nowy);
-    // ctx.drawImage(bgImg, wTexture - nowx, 0, nowx, h - nowy, 0, nowy, nowx, h - nowy);
-    // ctx.drawImage(bgImg, 0, 0, w - nowx, h - nowy, nowx, nowy, w - nowx, h - nowy);
-
     ctx.drawImage(bgImg, wTexture - anowx, hTexture - anowy, anowx, anowy, 0, 0, anowx, anowy);
     ctx.drawImage(bgImg, 0, hTexture - anowy, w - anowx, anowy, anowx, 0, w - anowx, anowy);
     ctx.drawImage(bgImg, wTexture - anowx, 0, anowx, h - anowy, 0, anowy, anowx, h - anowy);

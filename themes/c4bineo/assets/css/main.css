@@ -184,6 +184,25 @@
   }
 
 
+
+  .warning {
+     background-color:#0008;
+      backdrop-filter: blur(10rem);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 
+        opacity 0.2s ease-out,
+        background-colur 0.2s ease-out;
+      
+    }
+
   .page__container {
     @media (width >=64rem) {
     display: flex;
@@ -228,7 +247,7 @@
 
     @media (width >=48rem) {
       flex-direction: row;
-      grid-template-columns: 10em 1fr;
+      grid-template-columns: 10em 1fr 10em;
       gap: 1em;
       margin-left: 0;
       margin-right: 0;
@@ -241,7 +260,7 @@
 
   .page__main{
     
-    background: color-mix(var(--bg-color) 15%, transparent 85%);
+    background:  radial-gradient(100% 100% at center,transparent 50%, color-mix(var(--bg-color) 50%, transparent 50%) 100%);
     border:1px color-mix(var(--bg-color) 10%, transparent 90%) solid; 
     box-shadow: 0 0 25px color-mix(var(--bg-color) 10%, transparent 90%);
     padding: 1.5em;
@@ -374,13 +393,15 @@ width: fit-content;
   }
 
   .nav__inner__item__link {
-    color:var(--text-black);
+    color: var(--primary);
     text-decoration: none;
   }
   .nav__inner__item__button {
     border-radius: 1rem;
     text-align: center;
-    background: var(--secondary);
+     background: radial-gradient(100% 100% at center,transparent 30%, color-mix(var(--bg-color) 50%, transparent 50%) 100%);
+    border:1px color-mix(var(--bg-color) 30%, transparent 70%) solid; 
+    box-shadow: 0 0 25px color-mix(var(--bg-color) 10%, transparent 90%);
     backdrop-filter: blur(5vw);
     padding: 0.25em 0em;
 
@@ -636,7 +657,7 @@ gap: 0.35em;
     transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
     &:hover{
       opacity: 1;
-      transform: scale(105%) rotate(5deg);
+      transform: scale(105%) translateY(-1em);
     }
   img {
      border-radius: 0.25em;
@@ -902,6 +923,7 @@ font-size: x-small;
   
   .pagination__item{
     margin: 0 0.25em;
+    font-family: digit;
   }
 
   .pagination{

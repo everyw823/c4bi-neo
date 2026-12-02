@@ -2,18 +2,63 @@
 <html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
 
 <head>
+  <script>
+    window.onload = () => {
+      setTimeout(() => {
+        const load = document.getElementById("loader");
+        load.style.opacity = "0";
+        setTimeout(() => {
+        load.style.display="none";
+        },200);
+      
+      }, 500);
+      
+    }
+  </script>
+  <style>
+    #loader{
+      opacity: 1;
+      background-color:#0008;
+      backdrop-filter: blur(10rem);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 
+        opacity 0.2s ease-out,
+        background-colur 0.2s ease-out;
+      
+    }
+
+    .loader__inner{
+      color: #ffffff20;
+      font-size: 2rem;
+    }
+  </style>
   {{ partial "head.html" . }}
 </head>
 
 <body data-span="128">
-  
+  <div id="loader">
+    <div class="loader__inner">
+      请稍作等待...
+    </div>
+  </div>
+  <div class="warning">
+    {{partial "warning.html" .}}
+  </div>
   {{ partial "svg.html" . }}
   <div class="page__container">
     <div class="page">
   <header class="page__header">
       {{ partial "header.html" . }}
     </header>
-    <div class="page__aside__breaker">
+
     <div class="page__center">
       {{- if not (eq .RelPermalink "/") }}
         {{ partial "breadcrumb.html" (dict "page" .)}}
@@ -31,7 +76,6 @@
     </footer>
 
   </aside>
-</div>
   </div>
 </div>
 </body>

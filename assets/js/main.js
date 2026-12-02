@@ -1,5 +1,4 @@
 import { generateUID } from "./modules/utils";
-import { tintSVG } from "./modules/svg";
 import { initScatter } from "./modules/decor-shapes-canvas";
 import { fnv1a32 as seedify, mulberry32, getCSSVars } from "./modules/utils";
 import { animationInit, clearBg } from "./modules/bg";
@@ -42,7 +41,6 @@ async function handleSVG() {
             el.innerHTML = el.innerHTML.replaceAll(cls, `${uuid}-${cls}`);
         });
 
-        tintSVG(el, "var(--bg-color)", "var(--bg-color)");
     })
 
 

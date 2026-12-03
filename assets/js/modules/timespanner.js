@@ -15,7 +15,6 @@ export function handleTimeSpan() {
     intervals.forEach(element => {
         const startTime = new Date(rootTime)
         const endTime = new Date(element.getAttribute("datetime"))
-        console.log(startTime, endTime);
         const timeDiff = endTime - startTime;
         const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
         const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));

@@ -30,9 +30,8 @@ async function init() {
     if (!localStorage.getItem("uuid")) { localStorage.setItem("uuid", generateUID(12, "a")) };
     handleStickers();
     handleWarning();
-    bgs = document.querySelectorAll(".bg");
+   
     handleScatters(15);
-    handleBg();
     handleTimeSpan();
 
     importAllLucides();
@@ -200,12 +199,17 @@ window.addEventListener("load", function () {
     imgcs.forEach(el => {
         console.log("img:")
         const i = el.querySelector("img");
+        console.log(i);
+        console.log();
         if (i.clientHeight > i.clientWidth * 1.5) {
             i.classList.add("--wrapped");
-            el.insertAdjacentHTML('beforeEnd', `<div data-status="closed" class="img__expander">点这里展开图片</div>`);
 
-            const expander = el.querySelector(".img__expander");
-
+            const expander = document.createElement("button");
+            expander.classList.add("img__expander");
+            expander.dataset.status = "closed";
+            expander.textContent = "点这里展开图片";
+           el.appendChild(expander);
+           console.log(expander);
             expander.addEventListener("click", () => {
                 if (expander.getAttribute("data-status") === "closed") {
                     i.classList.remove("--wrapped");
@@ -221,6 +225,9 @@ window.addEventListener("load", function () {
             })
         }
     })
+
+     bgs = document.querySelectorAll(".bg");
+    handleBg();
 });
 
 let debounced = false;

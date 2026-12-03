@@ -4,21 +4,17 @@
 <head>
   <script>
     window.onload = () => {
-      setTimeout(() => {
         const load = document.getElementById("loader");
         load.style.opacity = "0";
         setTimeout(() => {
         load.style.display="none";
         },200);
       
-      }, 500);
-      
     }
   </script>
   <style>
     #loader{
       opacity: 1;
-      background-color:#0004;
       backdrop-filter: blur(10rem);
       position: fixed;
       top: 0;

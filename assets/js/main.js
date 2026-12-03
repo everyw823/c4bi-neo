@@ -4,7 +4,41 @@ import { fnv1a32 as seedify, mulberry32, getCSSVars, handleLabelText } from "./m
 import { pushCanvas, animationInit, handleResize, removeCanvas } from "./modules/bg";
 import { handleTimeSpan } from "./modules/timespanner";
 import { S } from "./modules/shapes";
+import { importAllLucides } from "./modules/lucide-importer";
 
+async function init() {
+
+    watchBodySize();
+
+    await handleSVG();
+    
+    const glossies = document.querySelectorAll(".glossy");
+    let glossyWrappers = [];
+    glossies.forEach(el => {
+        const wrapper = document.createElement('div');
+        wrapper.classList.add('glossy-wrapper');
+        el.appendChild(wrapper);
+        glossyWrappers.push(wrapper);
+    })
+    window.addEventListener("resize", watchBodySize);
+    document.body.addEventListener("pointermove", e => {
+        window.requestAnimationFrame((timestamp) => watchLightPosition(e, glossyWrappers, timestamp))
+    });
+
+    css = getCSSVars();
+    
+    if (!localStorage.getItem("uuid")) { localStorage.setItem("uuid", generateUID(12, "a")) };
+    handleStickers();
+    handleWarning();
+    bgs = document.querySelectorAll(".bg");
+    handleScatters(15);
+    handleBg();
+    handleTimeSpan();
+
+    importAllLucides();
+    
+
+}
 
 function rand(seed) { return mulberry32(seed)() };
 
@@ -86,6 +120,7 @@ function handleScatters( span, shape) {
             "pointer-events:none",
             "z-index:-1"
         ].join(";");
+        e.classList = "scatter__carrier"
         el.appendChild(e);
         const c = prepareCanvas(e);
 
@@ -158,37 +193,6 @@ function handleWarning() {
 
 }
 
-async function init() {
-
-    watchBodySize();
-
-    await handleSVG();
-    
-    const glossies = document.querySelectorAll(".glossy");
-    let glossyWrappers = [];
-    glossies.forEach(el => {
-        const wrapper = document.createElement('div');
-        wrapper.classList.add('glossy-wrapper');
-        el.appendChild(wrapper);
-        glossyWrappers.push(wrapper);
-    })
-    window.addEventListener("resize", watchBodySize);
-    document.body.addEventListener("pointermove", e => {
-        window.requestAnimationFrame((timestamp) => watchLightPosition(e, glossyWrappers, timestamp))
-    });
-
-    css = getCSSVars();
-    
-    if (!localStorage.getItem("uuid")) { localStorage.setItem("uuid", generateUID(12, "a")) };
-    handleStickers();
-    handleWarning();
-    bgs = document.querySelectorAll(".bg");
-    handleScatters(20);
-    handleBg();
-    handleTimeSpan();
-    
-
-}
 
 window.addEventListener("load", function () {
 

@@ -6,7 +6,7 @@
       .cls-3,
       .cls-4,
       .cls-5 {
-        stroke: #000;
+        stroke: currentColor;
         stroke-miterlimit: 10;
         stroke-width: 2px;
       }
@@ -20,7 +20,7 @@
 
       .cls-2,
       .cls-6 {
-        fill: #000;
+        fill: currentColor;
       }
     </style>
   </defs>

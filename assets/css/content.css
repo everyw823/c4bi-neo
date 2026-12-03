@@ -24,8 +24,22 @@ margin: auto;
         
     }
 
-    
-    
+}
+
+.content__link{
+    margin: 0.1em 0;
+      border-radius: 0.25em;
+      background-color: color-mix(var(--primary) 50%, transparent 50%);
+
+      &:hover {
+        background-color: var(--decoration-2);
+        color: var(--primary);
+      }
+
+      @media (prefers-color-scheme: dark) {
+      background-color: var(--primary-reverse);
+
+      }
 }
 
 .terms{

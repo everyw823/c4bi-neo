@@ -1,58 +1,99 @@
 <div id="warning" class="warning" style="display: none;">
     <div class="warning__wrapper">
-        <div class="warning__header__wrapper scatter">
-            <h1 class="warning__header">您好！</h1>
-            <div style="flex:1"></div>
-            {{ with resources.Get "/images/welcome.png" }}<img
-                style="transform: rotate(5deg); padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
-                width="{{.Width}}" height="{{.Height}}">{{- end }}
+        <div class="warning__description">
+            <i data-lucide="file-braces" width="16"></i><span>&nbsp;本网站使用JavaScript。</span>
         </div>
-
-        <p>在进入本网站前，请确认您能够接受下述内容：</p>
-
-        <div class="warning__illustration">
-            <div class="warning__illustration__item">
-                {{ with resources.Get "/images/warning/gore.png" }}<figure class="warning__illustration__img"><img
-                        id="gorePic" style="padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
-                        width="{{.Width}}" height="{{.Height}}"></figure>{{- end }}
-                <p><strong>血糊糊。</strong><br>各种程度都有；</p>
-                    <label  class="input__wrapper" id="gore" for="goreFilter"><span>选择您对Gore内容的接受程度</span>
-                    <input class="filters" id="goreFilter" type="range" max="5" min="0" value="0"></label>
+        <div class="warning__card">
+            <div class="warning__header__wrapper scatter">
+                <h1 class="warning__header">您好！</h1>
+                <div style="flex:1"></div>
+                {{ with resources.Get "/images/welcome.png" }}
+                <img
+                    style="transform: rotate(5deg); padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}" 
+                    >
+                    {{ end }}
             </div>
-            <div class="warning__illustration__item">
-                {{ with resources.Get "/images/warning/flash.png" }}<figure class="warning__illustration__img"><img
-                        id="flashPic" style=" padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
-                        width="{{.Width}}" height="{{.Height}}"></figure>{{- end }}
-                <p>网站本体和其中的内容都有可能包含<strong>高频闪烁</strong>；</p>
-                
-                <label  class="input__wrapper" for="flashFilter"><input class="filters" id="flashFilter" type="checkbox" value="1"><span>过滤内容中的闪光</span>
+
+            <p>在进入本网站前，请确认您对下述内容的接受程度：</p>
+
+            <div class="warning__illustration">
+                <div class="warning__illustration__item">
+                    <figure class="warning__illustration__img"><img id="goreImg"
+                    style="transform: rotate(5deg); padding:0.5em; filter: url(#sticker);" 
+                    ></figure>
+                    <p><strong>血糊糊。</strong><br>各种程度都有；</p>
+                    <label class="input__wrapper" id="gore" for="goreFilter"><span>选择您对Gore内容的接受程度</span>
+                        <input class="filters" id="goreFilter" type="range" max="5" min="0" value="0"></label>
+                </div>
+                <div class="warning__illustration__item">
+                    <figure class="warning__illustration__img">
+                    <img id="flashImg"
+                    style="transform: rotate(5deg); padding:0.5em; filter: url(#sticker);" 
+                    ></figure>
+                    <p>网站本体和其中的内容都有可能包含<strong>高频闪烁</strong>；</p>
+
+                    <label class="input__wrapper" for="flashFilter"><input class="filters" id="flashFilter"
+                            type="checkbox" value="1"><span>过滤内容中的闪光</span>
                     </label>
-                
-            </div>
-            <div class="warning__illustration__item">
-                {{ with resources.Get "/images/warning/gossip.png" }}<figure class="warning__illustration__img"><img
-                        id="slurPic" style=" padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
-                        width="{{.Width}}" height="{{.Height}}"></figure>{{- end }}
-                <p>站长是成年人，所以会有<strong>脏话和负面内容</strong>。</p>
 
-                    <label class="input__wrapper" id="negative" for="negativeFilter"><span>选择您对不友善内容的接受程度</span>
-                    <input class="filters" id="negativeFilter" type="range" max="2" min="0" value="0"></label>
+                </div>
+                <div class="warning__illustration__item">
+                    <figure class="warning__illustration__img">
+                    <img id="negativeImg"
+                    style="transform: rotate(5deg); padding:0.5em; filter: url(#sticker);" 
+                    ></figure>
+                    <p>站长是成年人，所以会有<strong>脏话和负面内容</strong>。</p>
+
+                    <label class="input__wrapper" id="negative" for="negativeFilter"><span>选择您对负面内容的接受程度</span>
+                        <input class="filters" id="negativeFilter" type="range" max="2" min="0" value="0"></label>
+
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center; margin: 2em 0;">
+                <button id="saveWarning" class="warning__close"><strong>保存设置</strong> & <strong>进入网页</strong>！</button>
+            </div>
+            <div style="color:var(--secondary);font-size: small; text-align: center; margin-top: 1em">
+                <p>您的<strong>魔法拌饭料</strong>数值：<span id="sprinkle"
+                        style="color:var(--primary)"></span>。这个值会参与魔法拌饭料背景（就像本卡片的标题）的生成。</p>
+                <p>所有内容存储在浏览器的 LocalStorage 中，清空浏览器数据的话，您需要重新设置内容过滤器。</p>
 
             </div>
         </div>
-        <div style="display: flex; justify-content: center; margin: 2em 0;">
-            <button id="saveWarning" class="warning__close"
-                ><strong>保存设置</strong> & <strong>进入网页</strong>！</button>
-        </div>
-        <div style="color:var(--secondary);font-size: small; text-align: center; margin-top: 1em">
-            <p>您的<strong>魔法拌饭料</strong>数值：<span id="sprinkle"
-                    style="color:var(--primary)"></span>。这个值会参与魔法拌饭料背景（就像本卡片的标题）的生成。</p>
-            <p>所有内容存储在浏览器的 LocalStorage 中，清空浏览器数据的话，您需要重新设置内容过滤器。</p>
-        </div>
+
     </div>
 </div>
 </div>
 
+<script id="pic" type="application/json">
+        [{
+            "id" : "goreImg",
+            "inputId": "goreFilter",
+            "data": {
+            "0": "{{ with resources.Get "/images/warning/gore/gore0.png" }}{{ .RelPermalink }}{{ end }}",
+            "5": "{{ with resources.Get "/images/warning/gore/gore5.png" }}{{ .RelPermalink }}{{ end }}",
+            "default": "{{ with resources.Get "/images/warning/gore/gore.png" }}{{ .RelPermalink }}{{ end }}"
+            }
+        },
+        {
+            "id": "flashImg",
+            "inputId": "flashFilter",
+            "attr": "checked",
+            "data": {
+            "true": "{{ with resources.Get "/images/warning/flash/flash0.png" }}{{ .RelPermalink }}{{ end }}",
+            "default": "{{ with resources.Get "/images/warning/flash/flash.png" }}{{ .RelPermalink }}{{ end }}"
+            }
+        },
+        {
+            "id":"negativeImg",
+            "inputId": "negativeFilter",
+            "data": {
+            "0": "{{ with resources.Get "/images/warning/gossip/gossip0.png" }}{{ .RelPermalink }}{{ end }}",
+            "2": "{{ with resources.Get "/images/warning/gossip/gossip2.png" }}{{ .RelPermalink }}{{ end }}",
+            "default": "{{ with resources.Get "/images/warning/gossip/gossip.png" }}{{ .RelPermalink }}{{ end }}"
+            }
+        }
+    ]
+</script>
 <script id="label" type="application/json">
     {
         "gore" : {
@@ -74,4 +115,26 @@
                 "接受所有负面内容"
             ]}
     }
+</script>
+
+<script defer>
+
+    const picTexts = JSON.parse(document.getElementById("pic").textContent);
+    picTexts.forEach(element => {
+        const img = document.getElementById(element["id"]);
+        const input = document.getElementById(element["inputId"]);
+        img.setAttribute("src", `${element.data["default"]}`)
+        
+        input.addEventListener("input",() => {
+            const val = input[element.attr] ?? input.value;
+            
+            img.setAttribute("src",`${element.data[val] ?? element.data["default"]}`)
+            img.parentElement.style.transform = `rotate(-10deg)`;
+            setTimeout(() =>{
+                img.parentElement.style.transform = `rotate(0deg)`;
+            },100);
+            // img.setAttribute("src",`${element.data[element.]}`)
+        })
+    });
+
 </script>

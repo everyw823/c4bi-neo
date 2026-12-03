@@ -37,7 +37,7 @@ export function pushCanvas(canvas) {
         vx: 0.5,
         vy: 0.5,
         span: 60,
-        maxSize: 10,
+        maxSize: 15,
         wTexture: undefined,
         hTexture: undefined,
         raf: undefined,
@@ -63,7 +63,21 @@ function drawRow(bg, x, y,diff) {
         bg.ctx.rotate((rand() - 0.5) * Math.PI / 2);
         bg.ctx.beginPath()
         const size = Math.floor(rand() * bg.maxSize) + bg.maxSize / 4;
-        S.star(bg.ctx, Math.floor(rand() * 6 + 3), size / 2, size);
+        const s = Math.floor(rand() * 3);
+                switch (s) {
+                    case (0):
+                        S.dot(bg.ctx,size/2);
+                        break;
+                    case (1):
+                        S.square(bg.ctx,size);
+                        break;
+                    case (2):
+                        S.star(bg.ctx,Math.floor(rand() * 5 + 4), size / 2, size);
+                        break;
+                    default:
+                        console.log("-3-");
+        
+                }
         bg.ctx.fill();
         bg.ctx.stroke();
         bg.ctx.setTransform(1, 0, 0, 1, 0, 0);

@@ -87,12 +87,12 @@
   body {
     display: flex;
     justify-content: center;
-    background: url(../images/bg.png) 100% / cover;
+    background: url(../images/bg.png) 100% / cover #fff;
     background-attachment: fixed;
     margin: 0;
 
     @media (prefers-color-scheme: dark) {
-      background: url(../images/bg_dark.png) 100% / cover;
+      background: url(../images/bg_dark.png) 100% / cover #000;
     }
 
     color: var(--primary);

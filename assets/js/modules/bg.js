@@ -1,100 +1,144 @@
-import { mulberry32, fnv1a32, generateUID } from "./utils";
+import { mulberry32, fnv1a32, getUUID } from "./utils";
 import { S } from "./shapes";
-var s = []; //shapes
-var c;
-var ctx; //canvas context
-var w;
-var h;
-var wTexture;
-var hTexture;
-var vx = 0.1;
-var vy = 0.1;
-var xp;
-var yp;
 
-var maxSize = 10;
-var span = 80;
-
-let raf;
+// var w;
+// var h;
 
 
+// var wTexture;
+// var hTexture;
+// var vx = 0.1;
+// var vy = 0.1;
+// var xp;
+// var yp;
+
+// var maxSize = 10;
+// var span = 80;
+// var ctx; //canvas context
+// let raf;
+// ctx = canvas.getContext("2d");
+//     w = canvas.width;
+//     h = canvas.height;
+//     initDraw();
+//     raf = requestAnimationFrame(draw);
+//     xp = vx>=0?0:1;
+//     yp = vy>=0?0:1;
+var bgs = [];
+
+export function pushCanvas(canvas) {
+
+    const c = {
+        c: canvas,
+        ctx: canvas.getContext("2d"),
+        w: canvas.width,
+        h: canvas.height,
+        x: 0,
+        y: 0,
+        vx: 0.5,
+        vy: 0.5,
+        span: 60,
+        maxSize: 10,
+        wTexture: undefined,
+        hTexture: undefined,
+        raf: undefined,
+        bgImg: undefined,
+    }
+    bgs.push(c);
+}
 
 
-export async function animationInit(canvas) {
-    c = canvas;
-    ctx = canvas.getContext("2d");
-    w = canvas.width;
-    h = canvas.height;
-    initDraw();
-    raf = requestAnimationFrame(draw);
-    xp = vx>=0?0:1;
-    yp = vy>=0?0:1;
+export async function animationInit() {
+    bgs.forEach(initDraw)
 
 }
 
-function drawRow(x, y) {
-    ctx.fillStyle = "#ffffff08"
-    ctx.strokeStyle = "#fff2"
-    for (let i = 0; i < Math.ceil((w - x) / span); i++) {
-        ctx.translate(i * span + x - maxSize / 2, y - maxSize / 2);
-        ctx.rotate((Math.random() - 0.5) * Math.PI / 2);
-        ctx.beginPath()
-        const size = Math.floor(Math.random() * maxSize) + maxSize / 4;
-        S.star(ctx,Math.floor(Math.random() * 6 + 3), size / 2, size);
-        ctx.fill();
-        ctx.stroke();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
+function drawRow(bg, x, y,diff) {
+    const seed = fnv1a32(getUUID()+diff);
+    const rand = mulberry32(seed);
+
+    bg.ctx.fillStyle = "#ffffff08"
+    bg.ctx.strokeStyle = "#fff2"
+    for (let i = 0; i < Math.ceil((bg.w - x) / bg.span); i++) {
+        bg.ctx.translate(i * bg.span + x - bg.maxSize / 2, y - bg.maxSize / 2);
+        bg.ctx.rotate((rand() - 0.5) * Math.PI / 2);
+        bg.ctx.beginPath()
+        const size = Math.floor(rand() * bg.maxSize) + bg.maxSize / 4;
+        S.star(bg.ctx, Math.floor(rand() * 6 + 3), size / 2, size);
+        bg.ctx.fill();
+        bg.ctx.stroke();
+        bg.ctx.setTransform(1, 0, 0, 1, 0, 0);
     }
 
 }
 
-var bgImg;
-var nowx = 0;
-var nowy = 0;
-
-async function initDraw() {
-    wTexture = Math.floor(w / span) * span;
-    hTexture = Math.floor(h / span) * span;
-    for (let i = 0; i < Math.floor(h / span); i++) {
-        drawRow(span * 0.5, span * (0.5 + i));
-    }
 
 
-    bgImg = await createImageBitmap(ctx.getImageData(0, 0, wTexture, hTexture));
-    console.log(bgImg);
-
-ctx.font = "50px serif";
-    ctx.drawImage(bgImg, 0, 0);
-    // draw()
-
-    nowx = w;
-    nowy = h;
-
-}
-
-let anowx;
-let anowy;
-
-
-function draw(f) { // framecount
-
-    anowx = wTexture*xp + nowx;
-    anowy = hTexture*yp + nowy;
-    ctx.clearRect(0, 0, w, h);
-    ctx.drawImage(bgImg, wTexture - anowx, hTexture - anowy, anowx, anowy, 0, 0, anowx, anowy);
-    ctx.drawImage(bgImg, 0, hTexture - anowy, w - anowx, anowy, anowx, 0, w - anowx, anowy);
-    ctx.drawImage(bgImg, wTexture - anowx, 0, anowx, h - anowy, 0, anowy, anowx, h - anowy);
-    ctx.drawImage(bgImg, 0, 0, w - anowx, h - anowy, anowx, anowy, w - anowx, h - anowy);
+async function initDraw(bg) {
     
-    nowx = (nowx + vx) % wTexture;
-    nowy = (nowy + vy) % hTexture;
+    const bgnow = bg;
+    bgnow.ctx.clearRect(0,0,bg.w,bg.h);
+
+    
+    bgnow.wTexture = Math.floor(bgnow.w / bgnow.span) * bgnow.span;
+    bgnow.hTexture = Math.floor(bgnow.h / bgnow.span) * bgnow.span;
+    for (let i = 0; i < Math.floor(bgnow.h / bgnow.span); i++) {
+        drawRow(bg, bgnow.span * 0.5, bgnow.span * (0.5 + i),i);
+    }
 
 
-    raf = requestAnimationFrame(draw);
+    bgnow.bgImg = await createImageBitmap(bgnow.ctx.getImageData(0, 0, bgnow.wTexture, bgnow.hTexture));
+    bgnow.ctx.font = "50px serif";
+    bgnow.ctx.drawImage(bgnow.bgImg, 0, 0);
+    const dx = bgnow.vx >= 0 ? 1 : -1;
+    const dy = bgnow.vy >= 0 ? 1 : -1;
+if(bg.raf) {cancelAnimationFrame(bg.raf)};
+    bgnow.raf = requestAnimationFrame((timestamp, bg, directionx, directiony) => draw(timestamp, bgnow, dx, dy));
 }
 
-export function clearBg(){
-    cancelAnimationFrame(raf);
-    ctx.clearRect(0, 0, w, h);
-    c.remove();
+
+function draw(f, bg, directionx, directiony) { // framecount
+    const bgnow = bg;
+
+    const anowx =  bgnow.x;
+    const anowy = bgnow.y;
+
+    const dx = directionx;
+    const dy = directiony;
+    bgnow.ctx.clearRect(0, 0, bgnow.w, bgnow.h);
+    bgnow.ctx.drawImage(bgnow.bgImg, bgnow.wTexture - anowx, bgnow.hTexture - anowy, anowx, anowy, 0, 0, anowx, anowy);
+    bgnow.ctx.drawImage(bgnow.bgImg, 0, bgnow.hTexture - anowy, bgnow.w - anowx, anowy, anowx, 0, bgnow.w - anowx, anowy);
+    bgnow.ctx.drawImage(bgnow.bgImg, bgnow.wTexture - anowx, 0, anowx, bgnow.h - anowy, 0, anowy, anowx, bgnow.h - anowy);
+    bgnow.ctx.drawImage(bgnow.bgImg, 0, 0, bgnow.w - anowx, bgnow.h - anowy, anowx, anowy, bgnow.w - anowx, bgnow.h - anowy);
+
+    bgnow.x = (bgnow.x + bgnow.vx) % bgnow.wTexture;
+    bgnow.y = (bgnow.y + bgnow.vy) % bgnow.hTexture;
+
+
+    bgnow.raf = requestAnimationFrame((timestamp, bgdraw, directionx, directiony) => draw(timestamp, bgnow, dx, dy));
+}
+
+
+export function handleResize(){
+    bgs.forEach((el) =>{
+        const parentw = el.c.parentNode.clientWidth;
+        const parenth = el.c.parentNode.clientHeight;
+        el.w = parentw;
+        el.h = parenth;
+        el.c.width = parentw;
+        el.c.height = parenth;
+        cancelAnimationFrame(el.raf);
+    })
+    animationInit();
+}
+
+export function removeCanvas(canvas){
+    for(let i=0;i<bgs.length;i++){
+        if(bgs[i].c == canvas){
+            cancelAnimationFrame(bgs[i].raf);
+            bgs.splice(i,1);
+            canvas.remove();
+            break;
+        }
+    }
+    animationInit();
 }

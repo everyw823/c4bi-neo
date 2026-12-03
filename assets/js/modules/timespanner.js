@@ -1,6 +1,8 @@
 export function handleTimeSpan() {
     const timeContext = document.querySelector(".content:has(.time-interval)");
-    const rootTime = timeContext.querySelector("#rootTime").getAttribute("datetime");
+    if(!timeContext){return}
+    const rootTimeElem = timeContext.querySelector("#rootTime")
+    const rootTime = rootTimeElem.getAttribute("datetime");
     const units = {
         d:"天",
         h:"小时",
@@ -8,7 +10,9 @@ export function handleTimeSpan() {
         s:"秒"
     }
 
-    timeContext.querySelectorAll(".time-interval").forEach(element => {
+    const intervals = timeContext.querySelectorAll(".time-interval");
+    if(intervals){
+    intervals.forEach(element => {
         const startTime = new Date(rootTime)
         const endTime = new Date(element.getAttribute("datetime"))
         console.log(startTime, endTime);
@@ -32,5 +36,5 @@ export function handleTimeSpan() {
         
         element.innerHTML = timeString + "后";
 
-    });
+    });}
 }

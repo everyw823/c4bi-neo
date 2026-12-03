@@ -1,9 +1,10 @@
 import { generateUID } from "./modules/utils";
 import { initScatter } from "./modules/decor-shapes-canvas";
-import { fnv1a32 as seedify, mulberry32, getCSSVars } from "./modules/utils";
-import { animationInit, clearBg } from "./modules/bg";
+import { fnv1a32 as seedify, mulberry32, getCSSVars, handleLabelText } from "./modules/utils";
+import { pushCanvas, animationInit, handleResize, removeCanvas } from "./modules/bg";
 import { handleTimeSpan } from "./modules/timespanner";
 import { S } from "./modules/shapes";
+
 
 function rand(seed) { return mulberry32(seed)() };
 
@@ -27,7 +28,6 @@ function watchLightPosition(e, elements, timestamp) {
 async function handleSVG() {
     await SVGInject(document.querySelectorAll('.injectable'));
     const svgs = document.querySelectorAll('svg:has(style)');
-    console.log(svgs)
     svgs.forEach((el) => {
         const svgStyle = el.querySelector('style');
         const c = [];
@@ -64,51 +64,98 @@ function handleStickers() {
 }
 
 
-function prepareCanvas(el, callback) {
-    const e = document.createElement("div");
-    e.style.cssText = [
-        "position:absolute",
-        "width:100%",
-        "height:100%",
-        "top:0",
-        "left:0",
-        "pointer-events:none"
-    ].join(";");
-    const c = document.createElement("canvas");
-    c.width = el.clientWidth;
-    c.height = el.clientHeight;
-    callback(c, e);
-    return {
-        c: c,
-        e: e
-    }
+function prepareCanvas(el) {
+    
+        const c = document.createElement("canvas");
+        if (getComputedStyle(el).display !== "none") {
+        c.width = el.clientWidth;
+        c.height = el.clientHeight;
+        
+    }return c
 }
-function handleScatters(selector, span, shape) {
-    document.querySelectorAll(selector).forEach((el) => {
-        prepareCanvas(el, (c, e) => {
-            initScatter(c, el.dataset.span ?? span, shape);
-            const dataurl = c.toDataURL("image/svg+xml");
-            e.style.backgroundImage = ` url(${dataurl})`
-            el.prepend(e);
-        })
+
+function handleScatters( span, shape) {
+    document.querySelectorAll(".scatter").forEach((el) => {
+        const e = document.createElement("div");
+        e.style.cssText = [
+            "position:absolute",
+            "width:100%",
+            "height:100%",
+            "top:0",
+            "left:0",
+            "pointer-events:none",
+            "z-index:-1"
+        ].join(";");
+        el.appendChild(e);
+        const c = prepareCanvas(e);
+
+        initScatter(c, el.dataset.span ?? span, shape);
+        const dataurl = c.toDataURL("image/svg+xml");
+        e.style.backgroundImage = ` url(${dataurl})`
+
 
     }
     );
 }
 
+
 function handleBg() {
-    const body = document.body;
-    prepareCanvas(body, (c, e) => {
-        animationInit(c);
-        c.style.cssText = [
-            "position:absolute",
-            "top:0",
-            "left:0",
-            "pointer-events:none",
-            "z-index:-10"
-        ].join(";");
-        body.prepend(c);
-    })
+    bgs.forEach(el => {
+        c = prepareCanvas(el);
+        if (c) {
+            animationInit(c);
+            c.classList.add("--bg__carrier");
+            c.style.cssText = [
+                "position:absolute",
+                "top:0",
+                "left:0",
+                "pointer-events:none",
+                "z-index:-10"
+            ].join(";");
+            pushCanvas(c);
+            el.prepend(c);
+        }
+    });
+    animationInit();
+}
+function handleWarning() {
+
+    const w = document.getElementById("warning");
+    const btn = document.getElementById("saveWarning");
+    const page = document.querySelector(".page");
+
+    if (!localStorage.getItem("warned")) {
+        w.classList.add("bg");
+    w.style.display = "flex";
+
+    document.getElementById('sprinkle').innerText = localStorage.getItem("uuid");
+    
+    handleLabelText(document);
+
+    }
+
+
+
+    function closeWarning() {
+        const canvas = w.querySelector(".--bg__carrier");
+        console.log(canvas);
+        document.querySelectorAll(".filters").forEach((input) => {
+            localStorage.setItem(`${input.id}`, input.checked ?? input.value);
+        })
+        
+        w.style.opacity = "0";
+        setTimeout(() => {
+            removeCanvas(canvas);
+            w.style.display = "none";
+        }, 200);
+
+        localStorage.setItem("warned", "true");
+        page.userSelect="auto";
+        
+    }
+
+    btn.addEventListener("click", closeWarning);
+
 }
 
 async function init() {
@@ -116,6 +163,7 @@ async function init() {
     watchBodySize();
 
     await handleSVG();
+    
     const glossies = document.querySelectorAll(".glossy");
     let glossyWrappers = [];
     glossies.forEach(el => {
@@ -130,12 +178,15 @@ async function init() {
     });
 
     css = getCSSVars();
-    handleScatters(".scatter", 20);
+    
     if (!localStorage.getItem("uuid")) { localStorage.setItem("uuid", generateUID(12, "a")) };
     handleStickers();
+    handleWarning();
+    bgs = document.querySelectorAll(".bg");
+    handleScatters(20);
     handleBg();
     handleTimeSpan();
-
+    
 
 }
 
@@ -147,9 +198,9 @@ window.addEventListener("load", function () {
         const i = el.querySelector("img");
         if (i.clientHeight > i.clientWidth * 1.5) {
             i.classList.add("--wrapped");
-            el.insertAdjacentHTML('beforeEnd', `<div data-status="closed" class="text-center expander border-dotted border-4 text-secondary-500 bg-secondary-50 dark:bg-secondary-900 border-secondary-200 hover:bg-secondary-100 hover:dark:bg-secondary-800 dark:border-secondary-600 h-12 p-2 w-full">点这里展开图片</div>`);
+            el.insertAdjacentHTML('beforeEnd', `<div data-status="closed" class="img__expander">点这里展开图片</div>`);
 
-            const expander = el.querySelector(".expander");
+            const expander = el.querySelector(".img__expander");
 
             expander.addEventListener("click", () => {
                 if (expander.getAttribute("data-status") === "closed") {
@@ -171,12 +222,14 @@ window.addEventListener("load", function () {
 let debounced = false;
 window.addEventListener("resize", function () {
     if (!debounced) {
-        clearBg();
-        handleBg();
+        handleResize();
         debounced = true;
-
         setTimeout(() => {
             debounced = false
         }, 200)
     }
 })
+
+
+//warning
+

@@ -38,7 +38,9 @@ titleCaseStyle = "none"
   [module.hugoVersion]
     extended = false
     min = '0.146.0'
-
+  [[module.mounts]]
+    source = 'node_modules/bootstrap'
+    target = 'assets/vendor/bootstrap'
 [build]
   [build.buildStats]
     enable = true

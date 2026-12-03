@@ -1,14 +1,77 @@
-<div class="warning">
+<div id="warning" class="warning" style="display: none;">
     <div class="warning__wrapper">
-        <div class="scatter">
-        <h1 class="warning__header">您好！</h1>
-        
+        <div class="warning__header__wrapper scatter">
+            <h1 class="warning__header">您好！</h1>
+            <div style="flex:1"></div>
+            {{ with resources.Get "/images/welcome.png" }}<img
+                style="transform: rotate(5deg); padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
+                width="{{.Width}}" height="{{.Height}}">{{- end }}
         </div>
-        <p>在进入本网站前，请确认如下事项：</p>
-        <div class="waring__banner">
-            <div>
+
+        <p>在进入本网站前，请确认您能够接受下述内容：</p>
+
+        <div class="warning__illustration">
+            <div class="warning__illustration__item">
+                {{ with resources.Get "/images/warning/gore.png" }}<figure class="warning__illustration__img"><img
+                        id="gorePic" style="padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
+                        width="{{.Width}}" height="{{.Height}}"></figure>{{- end }}
+                <p><strong>血糊糊。</strong><br>各种程度都有；</p>
+                    <label  class="input__wrapper" id="gore" for="goreFilter"><span>选择您对Gore内容的接受程度</span>
+                    <input class="filters" id="goreFilter" type="range" max="5" min="0" value="0"></label>
+            </div>
+            <div class="warning__illustration__item">
+                {{ with resources.Get "/images/warning/flash.png" }}<figure class="warning__illustration__img"><img
+                        id="flashPic" style=" padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
+                        width="{{.Width}}" height="{{.Height}}"></figure>{{- end }}
+                <p>网站本体和其中的内容都有可能包含<strong>高频闪烁</strong>；</p>
+                
+                <label  class="input__wrapper" for="flashFilter"><input class="filters" id="flashFilter" type="checkbox" value="1"><span>过滤内容中的闪光</span>
+                    </label>
+                
+            </div>
+            <div class="warning__illustration__item">
+                {{ with resources.Get "/images/warning/gossip.png" }}<figure class="warning__illustration__img"><img
+                        id="slurPic" style=" padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}"
+                        width="{{.Width}}" height="{{.Height}}"></figure>{{- end }}
+                <p>站长是成年人，所以会有<strong>脏话和负面内容</strong>。</p>
+
+                    <label class="input__wrapper" id="negative" for="negativeFilter"><span>选择您对不友善内容的接受程度</span>
+                    <input class="filters" id="negativeFilter" type="range" max="2" min="0" value="0"></label>
 
             </div>
         </div>
+        <div style="display: flex; justify-content: center; margin: 2em 0;">
+            <button id="saveWarning" class="warning__close"
+                ><strong>保存设置</strong> & <strong>进入网页</strong>！</button>
+        </div>
+        <div style="color:var(--secondary);font-size: small; text-align: center; margin-top: 1em">
+            <p>您的<strong>魔法拌饭料</strong>数值：<span id="sprinkle"
+                    style="color:var(--primary)"></span>。这个值会参与魔法拌饭料背景（就像本卡片的标题）的生成。</p>
+            <p>所有内容存储在浏览器的 LocalStorage 中，清空浏览器数据的话，您需要重新设置内容过滤器。</p>
+        </div>
     </div>
 </div>
+</div>
+
+<script id="label" type="application/json">
+    {
+        "gore" : {
+            "type": "single",
+            "data": [
+            "不接受对受伤的描绘",
+            "接受常规的艺术化伤口和血液描写",
+            "接受详细的伤口和大面积血液描写",
+            "接受大面积的详细血液，可能露出脂肪、骨头的伤口描写；简略的内脏和/或肢体残缺表现。",
+            "接受详细的内脏和/或肢体残缺表现；涉及到贯穿、肢解、碾压等的动态画面表现。",
+            "接受给定的任何Gore内容。"
+        ]},
+
+        "negative" : {
+            "type": "single",
+            "data": [
+                "不接受负面内容",
+                "接受不含脏话的负面内容",
+                "接受所有负面内容"
+            ]}
+    }
+</script>

@@ -1,0 +1,42 @@
+<form class="guestbook" id="guestbook" method="post">
+    <fieldset>
+        <legend>留言板</legend>
+
+        <section>
+            <label for="name">显示名称</label>
+            <input id="name" name="name" autocomplete="name">
+        </section>
+
+
+        <section>
+            <label for="comment">内容<span aria-label="必须">*</span></label>
+            <input id="comment" name="comment" minlength="8" required>
+        </section>
+        <button type="submit">发布</button>
+    </fieldset>
+</form>
+
+<script defer>
+    document.getElementById('guestbook').addEventListener('submit', function (event) {
+        event.preventDefault(); // 阻止表单默认提交行为
+
+        const formData = new FormData(this); // 创建FormData对象
+        console.log(formData)
+        // 使用Fetch API发送表单数据
+        fetch('https://guestbook.c4bi.net/api/v1/entries/', {
+            method: 'POST',
+            body: formData
+        }).then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json(); // 解析JSON响应
+            })
+            .then(data => {
+                console.log('Success:', data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    });
+</script>

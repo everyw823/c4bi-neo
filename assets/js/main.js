@@ -5,6 +5,10 @@ import { pushCanvas, animationInit, handleResize, removeCanvas } from "./modules
 import { handleTimeSpan } from "./modules/timespanner";
 import { S } from "./modules/shapes";
 import { importAllLucides } from "./modules/lucide-importer";
+import { makeRandomAvatar } from "./modules/random-avatar";
+
+
+
 
 async function init() {
 
@@ -30,10 +34,12 @@ async function init() {
     if (!localStorage.getItem("uuid")) { localStorage.setItem("uuid", generateUID(12, "a")) };
     handleStickers();
     handleWarning();
-   
+    bgs = document.querySelectorAll(".bg");
+    handleLongImages();
+    handleBg();
     handleScatters(15);
     handleTimeSpan();
-
+    handleRandomAvatar();
     importAllLucides();
     
 
@@ -77,6 +83,39 @@ async function handleSVG() {
     })
 
 
+}
+
+function handleLongImages(){
+    const imgcs = document.querySelectorAll(".content__img__wrapper");
+    imgcs.forEach(el => {
+        console.log("img:")
+        const i = el.querySelector("img");
+        console.log(i);
+        console.log();
+        if (i.clientHeight > i.clientWidth * 1.5) {
+            i.classList.add("--wrapped");
+
+            const expander = document.createElement("button");
+            expander.classList.add("img__expander");
+            expander.dataset.status = "closed";
+            expander.textContent = "点这里展开图片";
+           el.appendChild(expander);
+           console.log(expander);
+            expander.addEventListener("click", () => {
+                if (expander.getAttribute("data-status") === "closed") {
+                    i.classList.remove("--wrapped");
+                    expander.setAttribute("data-status", "opened");
+                    expander.innerText = "点这里收起图片";
+
+                } else {
+                    i.classList.add("--wrapped");
+                    expander.setAttribute("data-status", "closed");
+                    expander.innerText = "点这里展开图片";
+                }
+                window.scrollTo(0, i.offsetTop);
+            })
+        }
+    })
 }
 
 function handleStickers() {
@@ -131,7 +170,7 @@ function handleScatters( span, shape) {
     }
     );
 }
-
+ 
 
 function handleBg() {
     bgs.forEach(el => {
@@ -151,6 +190,7 @@ function handleBg() {
         }
     });
     animationInit();
+    console.log(bgs) 
 }
 function handleWarning() {
 
@@ -192,43 +232,25 @@ function handleWarning() {
 
 }
 
+function handleRandomAvatar(){
+    const users = document.querySelectorAll("label[data-uuid]");
 
-window.addEventListener("load", function () {
+    if(users){
+    users.forEach((el)=>{
+        const uuid = el.dataset.uuid;
+        const span = document.createElement("div");
+        console.log(span);
+        span.style.display = "inline-block";
+        span.style.width = "1em";
+        span.style.height = "1em";
+        span.style.backgroundSize = "cover";
+        span.style.backgroundImage = `url(${makeRandomAvatar(uuid)})`;
+        
+        el.appendChild(span);
+    });
+}
+}
 
-    const imgcs = document.querySelectorAll(".content__img__wrapper");
-    imgcs.forEach(el => {
-        console.log("img:")
-        const i = el.querySelector("img");
-        console.log(i);
-        console.log();
-        if (i.clientHeight > i.clientWidth * 1.5) {
-            i.classList.add("--wrapped");
-
-            const expander = document.createElement("button");
-            expander.classList.add("img__expander");
-            expander.dataset.status = "closed";
-            expander.textContent = "点这里展开图片";
-           el.appendChild(expander);
-           console.log(expander);
-            expander.addEventListener("click", () => {
-                if (expander.getAttribute("data-status") === "closed") {
-                    i.classList.remove("--wrapped");
-                    expander.setAttribute("data-status", "opened");
-                    expander.innerText = "点这里收起图片";
-
-                } else {
-                    i.classList.add("--wrapped");
-                    expander.setAttribute("data-status", "closed");
-                    expander.innerText = "点这里展开图片";
-                }
-                window.scrollTo(0, i.offsetTop);
-            })
-        }
-    })
-
-     bgs = document.querySelectorAll(".bg");
-    handleBg();
-});
 
 let debounced = false;
 window.addEventListener("resize", function () {

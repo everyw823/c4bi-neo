@@ -8,7 +8,7 @@
 <section class="post__preview" {{- with $css }} style="{{.}}" {{- end}}>
 
       
-        {{ $content := .Summary | plainify | truncate 100 }}
+        {{ $content := .Summary | plainify | truncate 50 }}
         <div class="post__preview__header scatter">
           <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
         </div>

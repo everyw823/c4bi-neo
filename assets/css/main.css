@@ -918,7 +918,9 @@
 
 @layer utility {
 
-
+  label[data-uuid] {
+    margin-right: 0.25em;
+  }
   input[type=checkbox] {
     -webkit-appearance: none;
     background: color-mix(var(--primary) 30%, transparent 70%);
@@ -1142,10 +1144,17 @@
   }
 
   .time-interval {
+    margin-right: 0.5em;
     font-size: small;
-    padding: 0.1em 0.25em;
+    padding: 0.1em 0.5em;
     border-radius: 1em;
     border: 1px dotted var(--secondary);
+  }
+
+  .from-other {
+    text-decoration: 1px underline dotted var(--secondary);
+    text-underline-offset: 4px;
+    font-family: serif;
   }
 
   .digital {
@@ -1192,7 +1201,7 @@
   }
 
   .img__expander[data-status=opened] {
-    margin: 0.25em 0 0.5em 0;
+    margin: 1em 0 0.5em 0;
   }
 
   /* 

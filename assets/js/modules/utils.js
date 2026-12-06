@@ -46,24 +46,15 @@ export function getUUID() {
 
 }
 
-export function handleLabelText(scope) {
-  const labelTexts = JSON.parse(scope.getElementById("label").textContent);
-  const labels = scope.querySelectorAll("label[for]");
-  console.log(labels);
-  labels.forEach((el) => {
-    const span = el.querySelector("span");
-    const input = el.querySelector("input");
-    if (input.type == "range") {
-      switch (labelTexts[el.id]["type"]) {
-        case ("single"):
-          input.addEventListener("input", (e) => {
-            span.innerText = labelTexts[el.id]["data"][input.value];
-          })
-          break;
-        default:
-          break;
-      }
+export function isNeizhi() {
+    var ua = navigator.userAgent.toLowerCase();
+    console.log(ua);
+    if (ua.match(/MicroMessenger/i) == "micromessenger") {
+        return "weixin";
+    } else if (ua.match(/QQ/i) == "qq") {
+        return "QQ";
+    } else if (ua.match(/Alipay/i) == "alipay" && payway == 2) {
+        return "alipay";
     }
-
-  })
-}
+    return false;
+} // 'neizhi' means 'Built-in', chinese internal browsers are bad so i want to redirect my chinese audience into standalone browsers

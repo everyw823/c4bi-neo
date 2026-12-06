@@ -8,8 +8,16 @@
   <time id="rootTime" class="digital" datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
   <hr class="m scatter">
   <div>
-  {{ .Content }}
+    {{ .Content }}
   </div>
   {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
-  </article>
+</article>
+
+<div class="back__button__wrapper">
+  <button id="backButton" class="back__button" onclick="history.back()"><i data-lucide="undo-2" width="18"></i></button>
+  <div style="flex:1"></div>
+  <button class="back__button" id="shareButton"><i data-lucide="square-arrow-up-right-exit"
+      width="18"></i></button>
+</div>
+
 {{ end }}

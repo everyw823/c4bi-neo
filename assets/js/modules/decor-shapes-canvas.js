@@ -2,7 +2,7 @@ import { mulberry32, fnv1a32, getUUID } from "./utils";
 import { S } from "./shapes";
 var ctx; //canvas context
 var containerwh;
-
+const ratio = window.devicePixelRatio;
 
 function getPoints(w, h, rand) {
 
@@ -10,7 +10,6 @@ function getPoints(w, h, rand) {
     const height = h;
     let wblocks = Math.round(width / containerwh);
     let hblocks = Math.max(Math.floor(height / containerwh), 1);
-    console.log(wblocks,hblocks);
     let points = [];
     for (i = 0; i < wblocks; i++) {
         for (j = 0; j < hblocks; j++) {
@@ -32,7 +31,7 @@ export function initScatter(canvas, span, shape) {
     ctx = canvas.getContext("2d");
     
     
-    containerwh = span;
+    containerwh = span * ratio;
     
     getPoints(canvas.width, canvas.height, rand).forEach(el => draw(el, shape,rand));
 
@@ -40,7 +39,7 @@ export function initScatter(canvas, span, shape) {
 
 
 function draw(el, shape,rand) {
-    const opacity = Math.floor(rand() * 128).toString(16).padStart(2, '0');
+    const opacity = Math.floor(rand() * 64).toString(16).padStart(2, '0');
 
 
     ctx.translate(el.x, el.y);
@@ -49,7 +48,7 @@ function draw(el, shape,rand) {
     ctx.beginPath();
 
     const fos = Math.floor(rand() * 2);
-    const size = Math.floor(rand() * 8 + 2);
+    const size = Math.floor(rand() * 8 + 2) * ratio;
 
     const s = Math.floor(rand() * 3);
     ctx.fillStyle = `#ffffff${opacity}`;

@@ -1,0 +1,4 @@
+<h{{ .Level }} class="content__header" id="{{ .Anchor }}" {{- with .Attributes.class }} class="{{ . }}" {{- end }}>
+  {{ .Text }}
+  <a class="content__header__link" href="#{{ .Anchor }}">#</a>
+</h{{ .Level }}>

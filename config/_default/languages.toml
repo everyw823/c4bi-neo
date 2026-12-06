@@ -34,20 +34,42 @@ disabled = false
   [zh-cn.menus]
   [[zh-cn.menus.main]]
     name = '主页'
+    pre = '<i class="menu__icon" data-lucide="shelving-unit"></i>'
     pageRef = '/'
     weight = 10
 
   [[zh-cn.menus.main]]
     name = '角色'
-    pageRef = '/posts'
+    pre='<i class="menu__icon" data-lucide="users-round"></i>'
+    pageRef = '/characters'
     weight = 20
 
   [[zh-cn.menus.main]]
-    name = '标签'
-    pageRef = '/tags'
+    name = '故事'
+    pre='<i class="menu__icon" data-lucide="library-big"></i>'
+    pageRef = '/posts'
     weight = 30
 
   [[zh-cn.menus.main]]
-    name = '标签2'
-    pageRef = '/tags'
+    name = '文章'
+    pre='<i class="menu__icon" data-lucide="newspaper"></i>'
+    pageRef = '/posts'
     weight = 40
+
+  [[zh-cn.menus.main]]
+    name = '标签'
+    pre='<i class="menu__icon" data-lucide="tag"></i>'
+    pageRef = '/tags'
+    weight = 50
+
+  [[zh-cn.menus.main]]
+    name = '关于我'
+    pre='<i class="menu__icon" data-lucide="info"></i>'
+    pageRef = '/about'
+    weight = 60
+
+  [[zh-cn.menus.main]]
+    name = '静态页面集'
+    pre='<i class="menu__icon" data-lucide="tv"></i>'
+    pageRef = '/statics'
+    weight = 70

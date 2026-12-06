@@ -1,1 +1,8 @@
-<p>Copyright {{ now.Year }}. All rights reserved.</p>
+<p>今年是{{ now.Year }}年，我算算我还能再活几年</p>
+<div style="flex: 1;"></div>
+     {{- with resources.Get "images/stamps/humanmade.png"}}
+<a href="https://hairic.itch.io/human-made-pixel-edition" target="_blank">
+    <img src="{{ .RelPermalink }}" alt="" style="opacity: 0.7;">
+    </div>
+</a>
+    {{- end }}

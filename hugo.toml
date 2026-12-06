@@ -2,4 +2,3 @@ baseURL = 'https://example.org/'
 locale = 'en-us'
 title = 'My New Hugo Project'
 
-theme = 'c4bineo'

@@ -1,11 +1,13 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  <div class="postlist--section">
-  {{ range .Paginator.Pages }}
-    {{ partial "preview/post.html" (dict "page" . ) }}
-  {{ end }}
+  <h1>{{ T .Title }}</h1>
   
+  {{ .Content }}
+  <div class="postlist--section grid">
+  {{ range .Paginator.Pages }}
+  <div class="muuri-inner--section">
+    {{ partial "preview/post.html" (dict "page" . ) }}
   </div>
-  {{ partial "pagination.html" . }}
+    {{ end }}
+  
+  </div>{{ partial "pagination.html" . }}
 {{ end }}

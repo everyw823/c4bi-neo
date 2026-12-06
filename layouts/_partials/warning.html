@@ -52,7 +52,7 @@
             <div style="display: flex; justify-content: center; margin: 2em 0;">
                 <button id="saveWarning" class="warning__close"><strong>保存设置</strong> & <strong>进入网页</strong>！</button>
             </div>
-            <div style="color:var(--secondary);font-size: small; text-align: center; margin-top: 1em">
+            <div style="color:var(--secondary);font-size: 0.8rem; text-align: center; margin-top: 1em">
                 <p>您的<strong>魔法拌饭料</strong>数值：<span id="sprinkle"
                         style="color:var(--primary)"></span>。这个值会参与魔法拌饭料背景（就像本卡片的标题）的生成。</p>
                 <p>所有内容存储在浏览器的 LocalStorage 中，清空浏览器数据的话，您需要重新设置内容过滤器。</p>
@@ -64,7 +64,7 @@
 </div>
 </div>
 
-<script id="pic" type="application/json">
+<script id="warningPic" type="application/json">
         [{
             "id" : "goreImg",
             "inputId": "goreFilter",
@@ -94,7 +94,7 @@
         }
     ]
 </script>
-<script id="label" type="application/json">
+<script id="warningLabel" type="application/json">
     {
         "gore" : {
             "type": "single",
@@ -119,7 +119,7 @@
 
 <script defer>
 
-    const picTexts = JSON.parse(document.getElementById("pic").textContent);
+    const picTexts = JSON.parse(document.getElementById("warningPic").textContent);
     picTexts.forEach(element => {
         const img = document.getElementById(element["id"]);
         const input = document.getElementById(element["inputId"]);

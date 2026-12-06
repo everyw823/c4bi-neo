@@ -18,7 +18,7 @@ export function makeRandomAvatar(token) {
     const ctx = canvas.getContext('2d');
 
     const codes = token.split('').map(char => char.charCodeAt(0));  
-    console.log(codes);
+
     let r = 0, g = 0, b = 0;  
     for (let i = 0; i < codes.length; i++) {  
         r = (r + codes[i] * 1) % 256;  
@@ -37,7 +37,7 @@ export function makeRandomAvatar(token) {
         const row = i % 5;
         const bit = (hash >> i) & 1;
         if (bit) {
-            console.log(hash)
+
             ctx.beginPath()
             ctx.arc((col+0.5) * pixelSize, (row+0.5) * pixelSize, pixelSize/2 ,0,Math.PI * 2)
             ctx.fill()

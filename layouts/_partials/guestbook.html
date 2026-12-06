@@ -1,42 +1,67 @@
-<form class="guestbook" id="guestbook" method="post">
-    <fieldset>
-        <legend>留言板</legend>
 
-        <section>
-            <label for="name">显示名称</label>
-            <input id="name" name="name" autocomplete="name">
-        </section>
+<div style="" class="guestbook__wrapper" id="gbWrapper">
+
+ 
+    
+    <div  class="guestbook__display__wrapper" >
+        <div id="gbOverlay" class="guestbook__no__content" style="position: relative; display: none;">{{ with resources.Get "/images/gz4.png" }}
+                <img
+                    style="transform: rotate(5deg); padding:0.5em; animation: turn-2 0.2s ease-in-out alternate infinite;" src="{{ .RelPermalink }}" 
+                    >
+                    {{ end }}<br>还没有任何留言出现！<br>要成为第一个留言的人吗？现在正是时候唷！</div>
+            
+        <div class="guestbook__display" id="gbDisplay"> 
+            留言板正在加载中！
+        </div>
+    </div>
+
+    <div class="guestbook__input__wrapper">
+    <form class="guestbook" id="guestbook" method="post">
+        
+            <section class="guestbook__entry">
+
+                <input placeholder="您想使用的名称.." class="gi guestbook__name" type="text" id="gbName" name="name" autocomplete="name" maxlength="128">
+                <span style="color: var(--secondary); margin-left: 0.5em;">说：</span>
+            </section>
 
 
-        <section>
-            <label for="comment">内容<span aria-label="必须">*</span></label>
-            <input id="comment" name="comment" minlength="8" required>
-        </section>
-        <button type="submit">发布</button>
-    </fieldset>
-</form>
+            <section class="guestbook__entry">
+                
+                <textarea placeholder="内容..(必填)" class="gi guestbook__content" type="text" id="gbContent" name="comment" minlength="8" maxlength="256"
+                    required></textarea>
+            </section>
+            <div class="guestbook__submit__wrapper">
+                
+                <div style="flex:1"></div>
+                <div class="guestbook__text__count__wrapper">
+                    <span class="text__count__now" id="gbTextcount">
+                    0
+                </span> / 256
+                </div>
 
-<script defer>
-    document.getElementById('guestbook').addEventListener('submit', function (event) {
-        event.preventDefault(); // 阻止表单默认提交行为
+                <button class="gi guestbook__submit" type="submit">发布</button>
+            </div>
+        
+    </form>
+    </div>
+</div>
 
-        const formData = new FormData(this); // 创建FormData对象
-        console.log(formData)
-        // 使用Fetch API发送表单数据
-        fetch('https://guestbook.c4bi.net/api/v1/entries/', {
-            method: 'POST',
-            body: formData
-        }).then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json(); // 解析JSON响应
-            })
-            .then(data => {
-                console.log('Success:', data);
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
-    });
-</script>
+<template id="gbEntry">
+    
+    <section class="item guestbook__display__entry">
+
+        <p class="guestbook__display__entry__content">
+        </p>
+        <div class="guestbook__display__entry__time__wrapper">
+ <time class="guestbook__display__entry__time"></time>
+        </div>
+        <div class="guestbook__display__entry__title__wrapper">
+           
+            <div style="flex:1"></div>
+            <span  class="guestbook__display__entry__title">
+            </span>
+        </div>
+    </section>
+
+    <hr class="m scatter">
+</template>

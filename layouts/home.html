@@ -1,8 +1,8 @@
 {{ define "main" }}
 
-<div class="homepage">
+<div class="homepage ">
  {{$posts := where .Site.RegularPages "Type" "posts" }}
-  <div class="welcome">
+  <div class="welcome homepage__row">
       <div class="welcome__inner" >
     {{ with resources.Get "images/opinion_shuffler.png" }}
     <div class="welcome__banner__wrapper" style="transform-origin:center 100%;  animation: bounce 1s cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;">
@@ -18,7 +18,7 @@
 
 </div>
 
-<div class="homepage__artlist__wrapper">
+<div class="homepage__artlist__wrapper homepage__row ">
 <div class="artlist">
   {{$arts := where .Site.RegularPages "Type" "arts"}}
   {{- range seq 0 10}}
@@ -29,14 +29,11 @@
 </div></div>
 
 <div class="homepage__flow">
-{{ partial "guestbook.html" }}
-</div>
-<div class="homepage__flow">
-<div class="postlist__wrapper">
+  <div class="postlist__wrapper">
   <div class="postlist__banner__wrapper">
-    </div>
-  <h1 class="postlist__banner">全部文章</h1></div>
-  <div class="postlist--home">
+    
+  <h1 class="item__header scatter tweak">最新文章</h1></div></div>
+  <div class="postlist--home" id="postlistHome">
   <div class="posthero">
     {{- with index $posts.ByDate.Reverse 1 }}
     {{ partial "preview/post.html" (dict "page" . "css" "height:max-content") }}
@@ -45,11 +42,40 @@
     
       {{- range seq 2 9}}
     {{- with index $posts.ByDate.Reverse . }}
-    {{ partial "preview/post.html" (dict "page" . "style" "mini") }}
+    {{ partial "preview/post.html" (dict "page" . "style" "mini" "class" "tweak") }}
     {{- end }}
     {{- end }}
   </div>
 </div>
 
+<div class="homepage__flow">
+     <h1 class="item__header scatter">
+        留言板
+    </h1>
+{{ partial "guestbook.html" }}
 </div>
+
+
+
+<script defer>
+  let debounced = false;
+  const gbWrapper = document.getElementById("gbWrapper");
+  const postlistHome = document.getElementById("postlistHome");
+  ("hi");
+  gbWrapper.style.height = `${postlistHome.clientHeight}px`;
+  window.addEventListener("resize",() => {
+    if (!debounced) {
+        gbWrapper.style.height = `${postlistHome.clientHeight}px`;
+        debounced = true;
+        setTimeout(() => {
+            debounced = false
+        }, 50)
+    }
+  })
+
+</script>
+
+<script id="pic" type="application/json">
+
+</script>
 {{- end }}

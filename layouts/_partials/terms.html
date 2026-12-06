@@ -17,7 +17,7 @@ For a given taxonomy, renders a list of terms assigned to the page.
     <!-- <div class="terms__tax">{{ $label }}:</div> -->
     <ul class="terms">
       {{- range . }}
-        <li  class="terms__entry"><a class="terms__link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        <li  class="term__entry"><a class="term__link" href="{{ .RelPermalink }}">{{ T .LinkTitle }}<span class="term__raw">{{ .LinkTitle }}</span></a></li>
       {{- end }}
     </ul>
   </div>

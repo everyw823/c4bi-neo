@@ -29,6 +29,7 @@ Renders a menu for the given menu ID.
       {{- $attrs = merge $attrs (dict "class" "ancestor" "aria-current" "true") }}
     {{- end }}
     {{- $name := .Name }}
+    {{- $pre := .Pre}}
     {{- with .Identifier }}
       {{- with T . }}
         {{- $name = . }}
@@ -41,7 +42,7 @@ Renders a menu for the given menu ID.
             {{- printf " %s=%q" $k $v | safeHTMLAttr }}
           {{- end }}
         {{- end -}}
-      ><div class="nav__inner__item__button --border-decorated-{{ mod $index 4 }}">{{ $name }}</div></a>
+      ><div class="scatter nav__inner__item__button --border-decorated-{{ mod $index 4 }}">{{ $pre }}&nbsp;{{ $name }}</div></a>
       {{- $index = add $index 1 }}
       {{- with .Children }}
         <ul>

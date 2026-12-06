@@ -43,7 +43,6 @@ function getPoints(el, rand){
     const height = el.clientHeight;
     let wblocks = Math.round(width / containerwh);
     let hblocks = Math.max(Math.floor(height / containerwh),1);
-    console.log((height / containerwh) % 1 + rand());
     let points = [];
     for(i=0;i<wblocks;i++){
         for(j=0;j<hblocks;j++){

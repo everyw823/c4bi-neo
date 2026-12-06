@@ -1,18 +1,19 @@
 {{- $page := .page }}
 {{- $filepath := print "/content" $page.RelPermalink }}
 {{- $style := .style | default "default"}}
+{{- $class := .class }}
 {{- $css := .css}}
 
 {{- with $page }}
 {{- if eq $style "default"}}
-<section class="post__preview" {{- with $css }} style="{{.}}" {{- end}}>
+<section class=" post__preview {{- with $class }} {{.}}{{- end}}" {{- with $css }} style="{{.}}" {{- end}}>
 
-      
-        {{ $content := .Summary | plainify | truncate 50 }}
+      <a href="{{ .RelPermalink }}">
+        {{ $content := .Summary | plainify | truncate 100 }}
         <div class="post__preview__header scatter">
-          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{ .LinkTitle }}
         </div>
-        
+        </a>
         
         <blockquote class="post__preview__summary">
           {{- range readDir $filepath }}
@@ -37,7 +38,7 @@
   
   {{- if ( findRE "(?i)\\.(gif|jpg|jpeg|tiff|png|bmp|webp|avif|jxl)$" .Name )}}
     <a class="art__preview" href="{{$page.RelPermalink}}">
-  <div class="art__preview__inner">
+  <div class="art__preview__inner {{- with $class }} {{.}}{{- end}}">
     <img src="{{ print $page.RelPermalink .Name }} {{- with $css }} {{.}} {{- end }}" loading="lazy">
   </div>
     </a>
@@ -48,14 +49,59 @@
   {{- end }}
   
 {{- else if eq $style "mini" }}
-    <section class="post__preview" {{- with $css }} style="{{.}}" {{- end}}>
+    <section class="post__preview {{- with $class }} {{.}}{{- end}}" {{- with $css }} style="{{.}}" {{- end}}>
 
-      
-        {{ $content := .Summary | plainify | truncate 150 }}
+<a href="{{ .RelPermalink }}">
+        <div class="post__preview__header scatter">
+          {{ .LinkTitle }}
+        </div></a>
+    </section>
+
+
+{{- else if eq $style "tag" }}
+    <section class="tag {{- with $class }} {{.}}{{- end}}" {{- with $css }} style="{{.}}" {{- end}}>
         <div class="post__preview__header scatter">
           <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
         </div>
     </section>
+
+{{- else if eq $style "character" }}
+
+  <section class=" character__preview {{- with $class }} {{.}}{{- end}}" {{- with $css }} style="{{.}}" {{- end}}>
+
+      <a href="{{ .RelPermalink }}">
+        {{ $content := .Summary | plainify | truncate 100 }}
+        <div class="character__preview__header scatter">
+          {{ .LinkTitle }}
+        </div>
+        </a>
+        
+        <blockquote class="character__preview__summary">
+          {{$imgCount := 0}}
+          <div class="character__preview__img__wrapper --stickered">
+          {{- range readDir $filepath }}
+          
+  {{- if ( findRE "(?i)\\.(gif|jpg|jpeg|tiff|png|bmp|webp|avif|jxl)$" .Name )}}
+  {{- if eq $imgCount 0}}
+  
+    <div class="character__preview__img " role="img" style=" background-image: url({{ print $page.RelPermalink .Name }});"></div>
+{{- else }}
+      <!-- <div class="character__preview__img --folded sticker" style="z-index: {{ $imgCount }};">
+
+        <img class="--inner" src="{{ print $page.RelPermalink .Name }}">
+      </div> -->
+    {{- end}}
+  {{ $imgCount = add $imgCount 1}}
+  {{- if eq $imgCount 4}}
+  {{- break}}
+  {{- end}}
+
+
 {{- end }}
 
+{{- end }}
+  </div>
+</blockquote>
+</section>
+{{- end }}
 {{- end }}

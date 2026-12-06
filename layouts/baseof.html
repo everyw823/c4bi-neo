@@ -2,18 +2,39 @@
 <html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
 
 <head>
+  {{ partial "head.html" . }}
+</head>
+
+<body class="bg--pending">
+  <style>
+    body {
+      --sans: "文泉驿微米黑",
+        "PingFang SC",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        Helvetica Neue,
+        Helvetica,
+        sans-serif;
+      --serif: '宋体',
+        'Noto Serif CJK SC',
+        'Noto Serif',
+        'ui-serif',
+        serif;
+    }
+  </style>
   <script>
     window.onload = () => {
-        const load = document.getElementById("loader");
-        load.style.opacity = "0";
-        setTimeout(() => {
-        load.style.display="none";
-        },200);
-      
+      const load = document.getElementById("loader");
+      load.style.opacity = "0";
+      setTimeout(() => {
+        load.style.display = "none";
+      }, 200);
+
     }
   </script>
   <style>
-    #loader{
+    #loader {
       opacity: 1;
       backdrop-filter: blur(10rem);
       position: fixed;
@@ -25,53 +46,103 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      transition: 
+      transition:
         opacity 0.2s ease-out,
         background-colur 0.2s ease-out;
-      
+
     }
 
-    .loader__inner{
-      color: #ffffff44;
+    .loader__inner {
+      color: #0004;
       font-size: 2rem;
     }
   </style>
-  {{ partial "head.html" . }}
-</head>
-
-<body class="bg">
   <div id="loader">
     <div class="loader__inner">
       请稍作等待...
     </div>
   </div>
-    {{ partial "warning.html" .}}
+
+{{ partialCached "head/js.html" . }}
+
+  {{ partial "warning.html" .}}
   {{ partial "svg.html" . }}
+
+  <nav class="nav__hamburger__wrapper">
+    <div style="position: relative;margin: 0.5em; display: flex;">
+    <div class="nav__hamburger__switcher" id="hamSwitch">
+      <div role="button" class="nav__hamburger--btn" id="hamBtn">
+<i class="--upside-down" data-lucide="menu" width="18"></i>
+      </div>
+        {{ partial "hamburger.html" (dict "menuID" "main" "page" . ) }}
+    </div>
+</div>
+  </nav>
+
+  <script defer>
+    let hamburgerOpened = false;
+    const hamBtn= document.getElementById("hamBtn");
+    const hamNav = document.getElementById("hamNav");
+    const hamSwitch = document.getElementById("hamSwitch");
+    
+    hamBtn.addEventListener("click",() => {
+      if(hamburgerOpened){
+          hamNav.classList.add("--h");
+          hamBtn.children[0].classList.add('--upside-down')
+          hamSwitch.classList.remove("--open");
+
+      }else{
+        
+          hamNav.classList.remove("--h");
+          hamBtn.children[0].classList.remove('--upside-down');
+          hamSwitch.classList.add("--open");
+      }
+      hamburgerOpened = !hamburgerOpened
+    })
+    
+    function growAnimation(f){
+
+    }
+
+  </script>
+
+  <div class="internal__hint__wrapper" id="neizhi">
+<div class="internal__hint">
+  {{ with resources.Get "images/heip.png" }}
+    <img src="{{ .RelPermalink }}" alt="" style="animation: turn 1s ease-in-out alternate infinite;">
+    {{ end }}
+    <p>使用QQ或微信自带的浏览器可能会导致<strong>页面显示不正常</strong>哦。建议选择右上角 -> <strong>“在浏览器中打开”或“浏览器”</strong>获得更好的浏览体验！<br>（此信息只会提示一次）</p>
+  <div>
+</div>
+
+  </div>
+  </div>
   <div class="page__container">
     <div class="page">
-  <header class="page__header">
-      {{ partial "header.html" . }}
-    </header>
+      <header class="page__header">
+        {{ partial "header.html" . }}
+      </header>
 
-    <div class="page__center">
-      {{- if not (eq .RelPermalink "/") }}
+      <div class="page__center">
+        
+        {{- if not (eq .RelPermalink "/") }}
         {{ partial "breadcrumb.html" (dict "page" .)}}
-      {{- end }}
-    <main class="page__main">
-  
-      {{ block "main" . }}{{ end }}
+        {{- end }}
+        <main class="page__main">
 
-    </main>
+          {{ block "main" . }}{{ end }}
+
+        </main>
+      </div>
+      <aside class="page__right__aside">
+
+        <footer class="page__footer">
+          {{ partial "footer.html" . }}
+        </footer>
+
+      </aside>
+    </div>
   </div>
-  <aside class="page__right__aside">
-
-    <footer class="page__footer">
-      {{ partial "footer.html" . }}
-    </footer>
-
-  </aside>
-  </div>
-</div>
 </body>
 
 </html>

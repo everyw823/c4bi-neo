@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <h1 class="scatter">{{ .Title }}</h1>
+  {{ .Content }}
+  <div class="character--section grid">
+  {{ range .Paginator.Pages }}
+    {{ partial "preview/post.html" (dict "page" . "style" "character") }}
+  {{ end }}
+  
+  </div>
+  {{ partial "pagination.html" . }}
+
+{{ end }}

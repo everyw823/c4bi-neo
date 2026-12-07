@@ -3,12 +3,15 @@
         <div class="warning__description">
             <i data-lucide="file-braces" width="16"></i><span>&nbsp;本网站使用JavaScript。</span>
         </div>
+        <div class="warning__description">
+            <span>&nbsp;Chrome > 100, Firefox > 103, Safari > 16</span>
+        </div>
         <div class="warning__card">
             <div class="warning__header__wrapper scatter">
                 <h1 class="warning__header">您好！</h1>
                 <div style="flex:1"></div>
                 {{ with resources.Get "/images/welcome.png" }}
-                <img
+                <imgih
                     style="transform: rotate(5deg); padding:0.5em; filter: url(#sticker);" src="{{ .RelPermalink }}" 
                     >
                     {{ end }}

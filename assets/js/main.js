@@ -147,7 +147,7 @@ function handleMinorEffects() {
 
 async function handleSVG() {
     await SVGInject(document.querySelectorAll('.injectable'));
-    const svgs = document.querySelectorAll('svg:has(style)');
+    const svgs = document.querySelectorAll('svg .injectable')
     svgs.forEach((el) => {
         const svgStyle = el.querySelector('style');
         const c = [];

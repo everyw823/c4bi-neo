@@ -76,7 +76,10 @@
       </div>
         {{ partial "hamburger.html" (dict "menuID" "main" "page" . ) }}
     </div>
+    <div style="flex:1"></div>
+
 </div>
+
   </nav>
 
   <script defer>
@@ -87,15 +90,25 @@
     
     hamBtn.addEventListener("click",() => {
       if(hamburgerOpened){
-          hamNav.classList.add("--h");
+        hamNav.style.transform = `scaleX(0%)`;
+        setTimeout(() => {
+            hamNav.style.transform = `scaleX(100%)`;
+             hamNav.classList.add("--h");
           hamBtn.children[0].classList.add('--upside-down')
           hamSwitch.classList.remove("--open");
+          },10)
+         
+          
+          
 
       }else{
-        
+        hamNav.style.transform = `scaleX(0%)`;
           hamNav.classList.remove("--h");
           hamBtn.children[0].classList.remove('--upside-down');
           hamSwitch.classList.add("--open");
+          setTimeout(() => {
+            hamNav.style.transform = `scaleX(100%)`;
+          },10)
       }
       hamburgerOpened = !hamburgerOpened
     })

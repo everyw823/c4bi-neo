@@ -63,7 +63,7 @@ disabled = false
     weight = 50
 
   [[zh-cn.menus.main]]
-    name = '关于我'
+    name = '关于站长'
     pre='<i class="menu__icon" data-lucide="info"></i>'
     pageRef = '/about'
     weight = 60

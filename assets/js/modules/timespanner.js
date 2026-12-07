@@ -1,5 +1,5 @@
 export function handleTimeSpan() {
-    const timeContext = document.querySelector(".content:has(.time-interval)");
+    const timeContext = document.querySelector(".content");
     if(!timeContext){return}
     const rootTimeElem = timeContext.querySelector("#rootTime")
     const rootTime = rootTimeElem.getAttribute("datetime");

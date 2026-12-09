@@ -1,0 +1,63 @@
+<script id="i18n-data" type="application/json">
+  {{- dict
+    "time_unit_day"       (i18n "time_unit_day")
+    "time_unit_hour"      (i18n "time_unit_hour")
+    "time_unit_minute"    (i18n "time_unit_minute")
+    "time_unit_second"    (i18n "time_unit_second")
+    "main_thread_format"  (i18n "main_thread_format")
+    | jsonify | safeJS -}}
+</script>
+
+<script defer>
+    (function () {
+
+        const isRootOrLangHome =
+                path === "/" ||
+                supportedLangs.some((lang) => path === `/${lang}/` || path === `/${lang}`);
+            if (!isRootOrLangHome) return;
+            
+        const storageKey = "hugo_preferred_lang";
+        const supportedLangs = ["zh-cn", "en"];
+        const defaultLang = "en";
+
+        var finalLang;
+        const path = window.location.pathname;
+
+        
+        const savedLang = localStorage.getItem(storageKey);
+        if (savedLang) {
+            finalLang = savedLang;
+        } else {
+
+            
+            
+
+            const browserLangs = navigator.languages || [navigator.language || ""];
+
+            console.log(browserLangs);
+
+
+            for (const raw of browserLangs) {
+                const lower = raw.toLowerCase();
+                const hit = supportedLangs.find(
+                    (lang) => lower === lang.toLowerCase() || lower.startsWith(lang.toLowerCase() + "-")
+                );
+                if (hit) {
+                    matchedLang = hit;
+                    finalLang = matchedLang;
+                    break;
+                }
+            }
+        }
+
+
+        const targetLang = finalLang || defaultLang;
+        const targetPath = targetLang === defaultLang ? "/" : `/${targetLang}/`;
+
+
+        if (path !== targetPath) {
+            localStorage.setItem(storageKey, targetLang);
+            window.location.replace(targetPath);
+        }
+    })();
+</script>

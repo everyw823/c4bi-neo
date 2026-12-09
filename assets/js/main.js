@@ -2,7 +2,7 @@ import { generateUID } from "./modules/utils";
 import { initScatter } from "./modules/decor-shapes-canvas";
 import { fnv1a32 as seedify, mulberry32, getCSSVars, isNeizhi } from "./modules/utils";
 import { pushCanvas, animationInit, handleResize, removeCanvas } from "./modules/bg";
-import { handleTimeSpan } from "./modules/timespanner";
+import { handleTimespan, parseTimespan } from "./modules/utils";
 import { S } from "./modules/shapes";
 import { importAllLucides } from "./modules/lucide-importer";
 import { makeRandomAvatar } from "./modules/random-avatar";
@@ -20,18 +20,18 @@ async function init() {
 
     await handleSVG();
 
-    const glossies = document.querySelectorAll(".glossy");
-    let glossyWrappers = [];
-    glossies.forEach(el => {
-        const wrapper = document.createElement('div');
-        wrapper.classList.add('glossy-wrapper');
-        el.appendChild(wrapper);
-        glossyWrappers.push(wrapper);
-    })
-    window.addEventListener("resize", watchBodySize);
-    document.body.addEventListener("pointermove", e => {
-        window.requestAnimationFrame((timestamp) => watchLightPosition(e, glossyWrappers, timestamp))
-    });
+    // const glossies = document.querySelectorAll(".glossy");
+    // let glossyWrappers = [];
+    // glossies.forEach(el => {
+    //     const wrapper = document.createElement('div');
+    //     wrapper.classList.add('glossy-wrapper');
+    //     el.appendChild(wrapper);
+    //     glossyWrappers.push(wrapper);
+    // })
+    // window.addEventListener("resize", watchBodySize);
+    // document.body.addEventListener("pointermove", e => {
+    //     window.requestAnimationFrame((timestamp) => watchLightPosition(e, glossyWrappers, timestamp))
+    // });
 
 
     css = getCSSVars();
@@ -45,7 +45,7 @@ async function init() {
     handleMinorEffects();
 
 
-    handleTimeSpan();
+    handleTimespan();
     handleRandomAvatar();
 
     handleScatters(16);
@@ -53,6 +53,15 @@ async function init() {
 
     handleGuestBook();
 
+    const timer = document.querySelectorAll('.timer');
+    timer.forEach(timer => {
+        const mark = timer.querySelector('.timer-mark');
+        const display = timer.querySelector('.timer-display');
+        UpdateTimerDisplay(new Date(mark.getAttribute('datetime')), new Date(), display);
+        setInterval(() => UpdateTimerDisplay(new Date(mark.getAttribute('datetime')), new Date(), display), 1000);
+    });
+
+    
     const shareButton = document.getElementById("shareButton");
     if (shareButton) {
         if (isNeizhi()) {
@@ -85,14 +94,19 @@ function watchBodySize() {
     document.body.style.setProperty('--h', document.body.clientHeight / 2);
 }
 
-function watchLightPosition(e, elements, timestamp) {
-    elements.forEach(el => {
-        const { clientX: x, clientY: y } = e;
-        const { top: t, left: l, width: w, height: h } = el.getBoundingClientRect();
-        el.style.setProperty('--posX', x - l - w / 2);
-        el.style.setProperty('--posY', y - t - h / 2);
-    })
-}
+  function UpdateTimerDisplay(Date, DatePrior, display) {
+        const timeString =parseTimespan(DatePrior, Date);
+        display.innerHTML = timeString.trim();
+    }
+
+// function watchLightPosition(e, elements, timestamp) {
+//     elements.forEach(el => {
+//         const { clientX: x, clientY: y } = e;
+//         const { top: t, left: l, width: w, height: h } = el.getBoundingClientRect();
+//         el.style.setProperty('--posX', x - l - w / 2);
+//         el.style.setProperty('--posY', y - t - h / 2);
+//     })
+// }
 
 function handleNeizhi() {
 
@@ -288,8 +302,6 @@ function handleWarning() {
 
     const pendings = document.querySelectorAll(".bg--pending");
 
-
-
     if (!localStorage.getItem("warned")) {
         w.classList.add("bg");
         w.style.display = "flex";
@@ -334,24 +346,31 @@ function handleWarning() {
 
     function closeWarning() {
         const canvas = w.querySelector(".--bg__carrier");
+        const card = w.querySelector(".warning__wrapper");
 
         document.querySelectorAll(".filters").forEach((input) => {
             localStorage.setItem(`${input.id}`, input.checked ?? input.value);
         })
+        card.style.transform = "rotate(720deg) scale(0)";
 
-        w.style.opacity = "0";
+        setTimeout(() => {
+            canvas.style.opacity = "0";
+            
+            setTimeout(() => {
+                 removeCanvas(canvas);
+                w.style.display = "none";
+                pendings.forEach((elem) => {
+                    elem.classList.remove("bg--pending");
+                    elem.classList.add("bg");
 
-        removeCanvas(canvas);
-        w.style.display = "none";
-        pendings.forEach((elem) => {
-            elem.classList.remove("bg--pending");
-            elem.classList.add("bg");
+                })
+               
+                handleBg();
+                localStorage.setItem("warned", "true");
+                page.userSelect = "auto";
+            },1000)
 
-        })
-        handleBg();
-        localStorage.setItem("warned", "true");
-        page.userSelect = "auto";
-
+        }, 500);
 
 
     }

@@ -1,33 +1,46 @@
 {{- $page := .page }}
-{{- $filepath := print "/content" $page.RelPermalink }}
+
+{{ $langPrefix := site.LanguagePrefix }}
+{{ $cleanPath := strings.TrimPrefix $langPrefix $page.RelPermalink }}
+
+{{- $filepath := print "/images" $cleanPath }}
 {{- $style := .style | default "default"}}
 {{- $class := .class }}
+
 {{- $css := .css}}
+{{- $length := 150}}
 
 {{- with $page }}
 {{- if eq $style "default"}}
 <section class=" post__preview {{- with $class }} {{.}}{{- end}}" {{- with $css }} style="{{.}}" {{- end}}>
 
       <a href="{{ .RelPermalink }}">
-        {{ $content := .Summary | plainify | truncate 100 }}
+        {{ $content := .Summary | plainify | truncate $length }}
         <div class="post__preview__header scatter">
           {{ .LinkTitle }}
         </div>
         </a>
         
         <blockquote class="post__preview__summary">
-          {{- range readDir $filepath }}
-  {{- if ( findRE "(?i)\\.(gif|jpg|jpeg|tiff|png|bmp|webp|avif|jxl)$" .Name )}}
-  <div class="post__preview__img__wrapper">
-    <div class="post__preview__img" style="background-image: url({{ print $page.RelPermalink .Name }});"></div>
-  </div>
-    {{- break }}
-  {{- end }}
 
-        {{- end }}
+
+
+                      {{ $filepattern := print $filepath "*.{gif,jpg,jpeg,tiff,png,bmp,webp,avif,jxl}"}}
+          {{- range ( resources.Match $filepattern )}}
+          {{- with resources.Get .Name }}
+
+    <div class="post__preview__img__wrapper">
+    <div class="post__preview__img" style="background-image: url({{ .RelPermalink }});"></div>
+  </div>
+  
+    {{- end }}
+ {{- end}}
+
+
+
         <div class="post__preview__text__wrapper">
-          <div class="post__preview__text"></div>
-        {{ $content}}</div>
+          <div class="post__preview__text">
+        {{ $content}}</div></div> 
       </blockquote> 
 
 </section>
@@ -70,7 +83,7 @@
   <section class=" character__preview {{- with $class }} {{.}}{{- end}}" {{- with $css }} style="{{.}}" {{- end}}>
 
       <a href="{{ .RelPermalink }}">
-        {{ $content := .Summary | plainify | truncate 100 }}
+        
         <div class="character__preview__header scatter">
           {{ .LinkTitle }}
         </div>
@@ -79,25 +92,25 @@
         <blockquote class="character__preview__summary">
           {{$imgCount := 0}}
           <div class="character__preview__img__wrapper --stickered">
-          {{- range readDir $filepath }}
-          
-  {{- if ( findRE "(?i)\\.(gif|jpg|jpeg|tiff|png|bmp|webp|avif|jxl)$" .Name )}}
+
+            {{ $filepattern := print $filepath "*.{gif,jpg,jpeg,tiff,png,bmp,webp,avif,jxl}"}}
+            
+          {{- range ( resources.Match $filepattern )}}
+          {{- with resources.Get .Name }}
   {{- if eq $imgCount 0}}
   
-    <div class="character__preview__img " role="img" style=" background-image: url({{ print $page.RelPermalink .Name }});"></div>
+    <div class="character__preview__img " role="img" style=" background-image: url({{ .RelPermalink }});"></div>
 {{- else }}
-      <!-- <div class="character__preview__img --folded sticker" style="z-index: {{ $imgCount }};">
+      <div class="character__preview__img --folded sticker" style="z-index: {{ $imgCount }};">
 
-        <img class="--inner" src="{{ print $page.RelPermalink .Name }}">
-      </div> -->
+        <img class="--inner" src="{{ .RelPermalink }}">
+      </div>
     {{- end}}
+    {{- end }}
   {{ $imgCount = add $imgCount 1}}
   {{- if eq $imgCount 4}}
   {{- break}}
   {{- end}}
-
-
-{{- end }}
 
 {{- end }}
   </div>

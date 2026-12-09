@@ -3,8 +3,7 @@ newest_art = 'Newest Art'
 random_article = 'Random Article'
 tag_list = 'Tag List'
 c4bi = 'C4binet'
-t-c4bi = 'Tech'
-js-license = 'JavaScript License'
+guestbook = 'Guestbook'
 
 # Suffixes used by the live countdown (main.js: UpdateTimerDisplay).
 time_unit_day = 'd '
@@ -14,6 +13,9 @@ time_unit_second = 's'
 main_thread_format = '{time} after main thread'
 
 text_count = 'Text Count'
+
+time_prev = ' '
+time_after = 'Before I graduate and starve to death'
 
 [found_with_count]
 zero = 'No matching item was found'

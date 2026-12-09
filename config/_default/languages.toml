@@ -6,22 +6,50 @@ disabled = false
   weight = 1
   title = 'C4binet'
   hasCJKLanguage = false
+  contentDir = 'content/eng'
 
   [en.menus]
   [[en.menus.main]]
-    name = 'Home'
+    name = 'Homepage'
+    pre = '<i class="menu__icon" data-lucide="shelving-unit"></i>'
     pageRef = '/'
     weight = 10
 
   [[en.menus.main]]
-    name = 'Posts'
-    pageRef = '/posts'
+    name = 'Characters'
+    pre='<i class="menu__icon" data-lucide="users-round"></i>'
+    pageRef = '/characters'
     weight = 20
 
   [[en.menus.main]]
-    name = 'Tags'
-    pageRef = '/tags'
+    name = 'Arts'
+    pre='<i class="menu__icon" data-lucide="library-big"></i>'
+    pageRef = '/posts'
     weight = 30
+
+  [[en.menus.main]]
+    name = 'Posts'
+    pre='<i class="menu__icon" data-lucide="newspaper"></i>'
+    pageRef = '/posts'
+    weight = 40
+
+  [[en.menus.main]]
+    name = 'Tags'
+    pre='<i class="menu__icon" data-lucide="tag"></i>'
+    pageRef = '/tags'
+    weight = 50
+
+  [[en.menus.main]]
+    name = 'About Me'
+    pre='<i class="menu__icon" data-lucide="info"></i>'
+    pageRef = '/about'
+    weight = 60
+
+  [[en.menus.main]]
+    name = 'Statics'
+    pre='<i class="menu__icon" data-lucide="tv"></i>'
+    pageRef = '/statics'
+    weight = 70
 
 [zh-cn]
 disabled = false
@@ -31,6 +59,8 @@ disabled = false
   weight = 2
   title = '四只柜子'
   hasCJKLanguage = true
+  contentDir = 'content/zhcn'
+
   [zh-cn.menus]
   [[zh-cn.menus.main]]
     name = '主页'

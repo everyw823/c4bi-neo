@@ -65,7 +65,12 @@
 
 {{ partialCached "head/js.html" . }}
 
-  {{ partial "warning.html" .}}
+{{ if or (eq .Site.Language.Lang "zh-cn") (eq .Site.Language.Lang "zh-TW") }}
+  {{ partial "warning.zh-cn.html" .}}
+{{ else }}
+  {{ partial "warning.en.html" .}}
+{{ end }}
+  
   {{ partial "svg.html" . }}
 
   <nav class="nav__hamburger__wrapper">

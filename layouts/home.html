@@ -1,7 +1,9 @@
 {{ define "main" }}
 
+
 <div class="homepage ">
  {{$posts := where .Site.RegularPages "Type" "posts" }}
+
   <div class="welcome homepage__row">
       <div class="welcome__inner" >
     {{ with resources.Get "images/opinion_shuffler.png" }}
@@ -32,17 +34,18 @@
   <div class="postlist__wrapper">
   <div class="postlist__banner__wrapper">
     
-  <h1 class="item__header scatter tweak">最新文章</h1></div></div>
+  <h1 class="item__header scatter ">{{ T "newest_article"}}</h1></div></div>
   <div class="postlist--home" id="postlistHome">
   <div class="posthero">
-    {{- with index $posts.ByDate.Reverse 1 }}
+    
+    {{- with index $posts.ByDate.Reverse 0 }}
     {{ partial "preview/post.html" (dict "page" . "css" "height:max-content") }}
     {{- end }}
   </div>
     
-      {{- range seq 2 9}}
+      {{- range seq 1 8}}
     {{- with index $posts.ByDate.Reverse . }}
-    {{ partial "preview/post.html" (dict "page" . "style" "mini" "class" "tweak") }}
+    {{ partial "preview/post.html" (dict "page" . "style" "mini") }}
     {{- end }}
     {{- end }}
   </div>
@@ -50,7 +53,7 @@
 
 <div class="homepage__flow">
      <h1 class="item__header scatter">
-        留言板
+        {{ T "guestbook"}}
     </h1>
 {{ partial "guestbook.html" }}
 </div>
@@ -59,13 +62,13 @@
 
 <script defer>
   let debounced = false;
-  const gbWrapper = document.getElementById("gbWrapper");
+  const remark42 = document.getElementById("remark42");
   const postlistHome = document.getElementById("postlistHome");
   ("hi");
-  gbWrapper.style.height = `${postlistHome.clientHeight}px`;
+  remark42.style.height = `${postlistHome.clientHeight}px`;
   window.addEventListener("resize",() => {
     if (!debounced) {
-        gbWrapper.style.height = `${postlistHome.clientHeight}px`;
+        remark42.style.height = `${postlistHome.clientHeight}px`;
         debounced = true;
         setTimeout(() => {
             debounced = false

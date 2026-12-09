@@ -5,6 +5,7 @@ tag_list = '标签列表'
 c4bi = '四只柜子'
 t-c4bi = 'hika.me'
 js-license = 'JavaScript 许可证'
+guestbook = '留言板'
 
 archive = '存档'
 tbo = '待整理'
@@ -26,7 +27,7 @@ anti-glitch-energy = '手绘友好'
 thingie = '其它'
 zh-cn = '待翻译'
 
-# 倒计时使用的单位后缀（main.js: UpdateTimerDisplay）。
+#单位后缀
 time_unit_day = '天'
 time_unit_hour = '小时'
 time_unit_minute = '分'
@@ -35,6 +36,11 @@ main_thread_format = '主贴 {time} 后'
 
 text_count = '全文字数'
 
+time_prev = '还有'
+time_after = ' '
+
+
 [found_with_count]
-zero = '没有找到任何结果'
-other = '找到了 {{ . }} 个结果'
+    zero = '没有找到任何结果'
+    other = '找到了 {{ . }} 个结果'
+

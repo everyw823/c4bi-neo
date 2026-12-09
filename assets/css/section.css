@@ -8,6 +8,7 @@
 
 .post__preview,
 .character__preview {
+  border-radius: 1.5em .5em .5em .5em;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--teritary);
@@ -15,17 +16,12 @@
 }
 
 .post__preview {
-  border-radius: 0.5em;
   padding: 0;
   transition: transform 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
 .post__preview:hover {
   transform: translateY(-0.25em);
-}
-
-.character__preview {
-  border-radius: 1em;
 }
 
 .post__preview__header,
@@ -49,6 +45,15 @@
   margin: 0;
 }
 
+.post__preview__header::before{
+  content: "";
+  padding: 0.25em;
+  margin: 0 0.25em;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--teritary);
+}
+
 .post__preview__header:hover,
 .character__preview__header:hover {
   background: linear-gradient(90deg, var(--primary) 20%, var(--p80));
@@ -57,15 +62,16 @@
 .post__preview__summary,
 .character__preview__summary {
   flex: 1;
+  aspect-ratio: 1 / 1 ;
   display: flex;
   color: var(--secondary);
-  padding: 0.5em;
+  padding: 1em;
   flex-direction: row;
 }
 
 .post__preview__summary {
   overflow-y: hidden;
-  max-height: 200px;
+  max-height: 10rem;
 }
 
 .character__preview__summary {
@@ -80,19 +86,23 @@
 
 .post__preview__img__wrapper {
   display: flex;
+  position: relative;
+  aspect-ratio: 1;
 }
 
 .character__preview__img__wrapper {
   position: relative;
   overflow: visible;
+  width: 100%;
 }
 
 .post__preview__img,
 .character__preview__img {
-  min-width: 6rem;
-  width: 8vw;
-  margin-bottom: 0;
+  width: 100%;
   aspect-ratio: 1;
+  min-width: 6rem;
+  margin-bottom: 0;
+  
   background-size: cover;
   background-position: center;
   image-rendering: auto;
@@ -154,9 +164,9 @@
 
 .post__preview__text__wrapper,
 .character__preview__text__wrapper {
+  overflow-y: auto;
   display: flex;
   justify-content: center;
-  align-items: center;
   flex: 1;
 }
 
@@ -177,9 +187,12 @@
   }
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .character--section {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .post__preview{
+    min-width: 20em;
   }
 }
 
@@ -202,7 +215,7 @@
 @media (prefers-color-scheme: dark) {
   .post__preview__header,
   .character__preview__header {
-    background: linear-gradient(90deg, var(--r80) 20%, transparent);
+    background: linear-gradient(90deg, var(--p20) 20%, transparent);
   }
 
   .character__preview__header {

@@ -1,67 +1,22 @@
+<script>
+    var lang = {{ site.Language.Locale }};
+    switch(lang){
+        case "zh-CN":
+            lang = "zh";
+            break;
+        default:
+            break;
+    }
+    var remark_config = {
+        host: "https://rm42.c4bi.net",
+        site_id: "rm42",
+        locale: lang,
+        url: {{ absURL . }},
+    };
 
-<div style="" class="guestbook__wrapper" id="gbWrapper">
+    window.addEventListener("load",() => {
+       !function (e, n) { for (var o = 0; o < e.length; o++) { var r = n.createElement("script"), d = n.head || n.body; r.type = "module", r.async = !0, r.defer = !0, r.src = remark_config.host + "/web/" + e[o] + ".mjs", d.appendChild(r) } }(remark_config.components || ["embed"], document);
+    })
+</script>
 
- 
-    
-    <div  class="guestbook__display__wrapper" >
-        <div id="gbOverlay" class="guestbook__no__content" style="position: relative; display: none;">{{ with resources.Get "/images/gz4.png" }}
-                <img
-                    style="transform: rotate(5deg); padding:0.5em; animation: turn-2 0.2s ease-in-out alternate infinite;" src="{{ .RelPermalink }}" 
-                    >
-                    {{ end }}<br>还没有任何留言出现！<br>要成为第一个留言的人吗？现在正是时候唷！</div>
-            
-        <div class="guestbook__display" id="gbDisplay"> 
-            留言板正在加载中！
-        </div>
-    </div>
-
-    <div class="guestbook__input__wrapper">
-    <form class="guestbook" id="guestbook" method="post">
-        
-            <section class="guestbook__entry">
-
-                <input placeholder="您想使用的名称.." class="gi guestbook__name" type="text" id="gbName" name="name" autocomplete="name" maxlength="128">
-                <span style="color: var(--secondary); margin-left: 0.5em;">说：</span>
-            </section>
-
-
-            <section class="guestbook__entry">
-                
-                <textarea placeholder="内容..(必填)" class="gi guestbook__content" type="text" id="gbContent" name="comment" minlength="8" maxlength="256"
-                    required></textarea>
-            </section>
-            <div class="guestbook__submit__wrapper">
-                
-                <div style="flex:1"></div>
-                <div class="guestbook__text__count__wrapper">
-                    <span class="text__count__now" id="gbTextcount">
-                    0
-                </span> / 256
-                </div>
-
-                <button class="gi guestbook__submit" type="submit">发布</button>
-            </div>
-        
-    </form>
-    </div>
-</div>
-
-<template id="gbEntry">
-    
-    <section class="item guestbook__display__entry">
-
-        <p class="guestbook__display__entry__content">
-        </p>
-        <div class="guestbook__display__entry__time__wrapper">
- <time class="guestbook__display__entry__time"></time>
-        </div>
-        <div class="guestbook__display__entry__title__wrapper">
-           
-            <div style="flex:1"></div>
-            <span  class="guestbook__display__entry__title">
-            </span>
-        </div>
-    </section>
-
-    <hr class="m scatter">
-</template>
+<div id="remark42" >Comments loading...</div>
